@@ -16,7 +16,7 @@ const OLLAMA_MODEL = (process.env.OLLAMA_MODEL || 'qwen3:4b').trim();
 const EMBED_MODEL = (process.env.OLLAMA_EMBED_MODEL || 'nomic-embed-text').trim();
 
 const DEANERY_FALLBACK_MESSAGE =
-  'Зверніться з цим питанням краще в деканат ННІФТКН ЧНУ:\n\n' +
+  'Я на звʼязку! Зараз локальна нейромережа трохи перевантажена, але можу одразу підказати розклад груп, пари викладачів, дзвінки або контакти деканату ННІФТКН ЧНУ:\n\n' +
   '📍 **Адреса:** Корпус №9 (вул. Сторожинецька, 101), 3-й поверх, у самому кінці коридору\n' +
   '📞 **Телефон:** (0372) 54-71-73\n' +
   '✉️ **Пошта:** iftcs@chnu.edu.ua';
@@ -36,7 +36,7 @@ function getKnowledgeBase() {
 }
 
 const STOP_WORDS = new Set([
-  'хто', 'такий', 'така', 'таке', 'такі', 'це', 'викладач', 'викладачка',
+  'хто', 'такий', 'така', 'таке', 'такі', 'це', 'викладач', 'викладача', 'викладачка',
   'професор', 'доцент', 'асистент', 'кафедра', 'кафедри', 'де', 'знайти',
   'підкажи', 'скажи', 'розкажи', 'про', 'інформація', 'посада', 'звання',
   'який', 'яка', 'яке', 'які', 'пара', 'пари', 'розклад', 'група', 'групи',
@@ -47,7 +47,7 @@ const STOP_WORDS = new Set([
   'субота', 'суботу', 'занять', 'усі', 'всі', 'запамятай', "запам'ятай",
   'мене', 'мені', 'мій', 'мої', 'бази', 'даних', 'основи', 'теорія',
   'фізика', 'математика', 'інформатика', 'можна', 'взяти', 'купити',
-  'знаходиться', 'що', 'як', 'чому'
+  'знаходиться', 'що', 'як', 'чому', 'людина', 'робот', 'бот'
 ]);
 
 const DAYS_MAP = {
@@ -72,6 +72,7 @@ const PERIOD_TIMES = {
 };
 
 async function supabaseGet(endpoint) {
+  if (!SUPABASE_URL || !SUPABASE_KEY) return [];
   const res = await fetch(`${SUPABASE_URL}/rest/v1/${endpoint}`, {
     headers: {
       apikey: SUPABASE_KEY,
@@ -140,22 +141,41 @@ async function resolveVerifiedTeacher(message) {
       (t) =>
         t.length >= 3 &&
         /[а-яіїєґА-ЯІЇЄҐ]{3,}/.test(t) &&
-        !STOP_WORDS.has(t.toLowerCase())
+        !STOP_WORDS.has(t.toLowerCase()) &&
+        !/(ович|івна|ївна|йович)$/i.test(t)
     );
 
-  const sorted = tokens.sort((a, b) => b.length - a.length);
+  const prioritized = [
+    ...tokens.filter((t) => /^[А-ЯІЇЄҐ]/.test(t)),
+    ...tokens.filter((t) => !/^[А-ЯІЇЄҐ]/.test(t)),
+  ];
 
-  for (const token of sorted) {
+  const seenStems = new Set();
+
+  for (const token of prioritized) {
     const stem = getSurnameStem(token);
-    if (stem.length < 3) continue;
+    if (stem.length < 3 || seenStems.has(stem.toLowerCase())) continue;
+    seenStems.add(stem.toLowerCase());
 
-    const found = await supabaseGet(
-      `schedule?teacher=ilike.${encodeURIComponent(`${stem}*`)}&limit=1`
+    const inSchedule = await supabaseGet(
+      `schedule?teacher=ilike.${encodeURIComponent(`*${stem}*`)}&limit=1`
     );
-    if (found && found.length > 0) {
+    if (inSchedule && inSchedule.length > 0) {
       return {
         stem,
-        fullName: found[0].teacher || token,
+        fullName: inSchedule[0].teacher || token,
+        inSchedule: true,
+      };
+    }
+
+    const inTeachers = await supabaseGet(
+      `teachers?or=(full_name.ilike.${encodeURIComponent(`*${stem}*`)},short_name.ilike.${encodeURIComponent(`*${stem}*`)})&limit=1`
+    );
+    if (inTeachers && inTeachers.length > 0) {
+      return {
+        stem,
+        fullName: inTeachers[0].short_name || inTeachers[0].full_name || token,
+        inSchedule: false,
       };
     }
   }
@@ -293,10 +313,15 @@ function tryBasicFastPath(message) {
     lower.includes('як тебе звати') ||
     lower.includes('як до тебе звертатись') ||
     lower.includes('хто ти') ||
+    lower.includes('ти людина') ||
+    lower.includes('ти робот') ||
+    lower.includes('ти бот') ||
+    lower.includes('ти ші') ||
+    lower.includes('ти ai') ||
     lower.includes('що ти вмієш') ||
     lower.includes('ти живий')
   ) {
-    return 'Привіт! Я **AI Навігатор ННІФТКН** — спілкуйся зі мною просто на «ти». Підкажу твій розклад, пари викладачів, дзвінки або свіжі новини з деканату. Що цікавить?';
+    return 'Ні, я не людина — я **AI Навігатор ННІФТКН**, віртуальний цифровий помічник нашого інституту! 🤖 Спілкуйся зі мною просто на «ти». Можу підказати розклад пар, контакти викладачів, дзвінки, свіжі новини деканату або допомогти з навчальними питаннями. Що саме тебе цікавить?';
   }
 
   if (/^(як\s+(в\s+тебе\s+|твої\s+)?справи|як\s+ти|що\s+нового|як\s+життя)\??$/i.test(lower)) {
@@ -408,10 +433,11 @@ async function tryCombinedScheduleFastPath(message, history = []) {
 
   const hasScheduleKeyword = /(пар|розклад|веде|викладає|де зараз|аудитор|занят|навча|вихідн)/i.test(lower);
   const isBareGroupQuery = /^(розклад\s+(для\s+)?)?\d{2,3}[а-яіїєґ]?(\s+груп[аиуі])?[?!.]*$/i.test(lower);
+  const isExplicitTeacherScheduleQuery = /^розклад\s+викладача\b/i.test(lower);
 
   const verifiedTeacher = hasScheduleKeyword ? await resolveVerifiedTeacher(message) : null;
 
-  if (!groupName && verifiedTeacher) {
+  if (!groupName && verifiedTeacher && !isExplicitTeacherScheduleQuery) {
     groupName = extractGroupFromHistory(history);
   }
 
@@ -419,7 +445,13 @@ async function tryCombinedScheduleFastPath(message, history = []) {
     return null;
   }
 
-  if (!groupName && !verifiedTeacher) return null;
+  if (!groupName && !verifiedTeacher) {
+    if (isExplicitTeacherScheduleQuery) {
+      const askedName = message.replace(/^розклад\s+викладача\s*/i, '').trim();
+      return `Для викладача **${askedName}** у розкладі занять ННІФТКН цього семестру пар не знайдено.`;
+    }
+    return null;
+  }
 
   const scheduleAlerts = await findScheduleAlertsOnly({
     groupName,
@@ -435,7 +467,7 @@ async function tryCombinedScheduleFastPath(message, history = []) {
 
   const filters = ['order=period.asc'];
   if (groupName) filters.push(`group_name=ilike.${encodeURIComponent(groupName)}`);
-  if (verifiedTeacher) filters.push(`teacher=ilike.${encodeURIComponent(`${verifiedTeacher.stem}*`)}`);
+  if (verifiedTeacher) filters.push(`teacher=ilike.${encodeURIComponent(`*${verifiedTeacher.stem}*`)}`);
   if (targetDay) {
     const dayPattern = targetDay.includes('ятниц') ? '%ятниц%' : `%${targetDay}%`;
     filters.push(`day=ilike.${encodeURIComponent(dayPattern)}`);
@@ -455,8 +487,8 @@ async function tryCombinedScheduleFastPath(message, history = []) {
           : `Для групи **${groupName}** розклад поки відсутній (перевір номер групи, наприклад **422** або **121**).`)
       );
     }
-    if (verifiedTeacher && targetDay) {
-      return `${alertPrefix}У викладача **${verifiedTeacher.fullName}** на **${targetDay}** пар у розкладі немає.`;
+    if (verifiedTeacher) {
+      return `${alertPrefix}У викладача **${verifiedTeacher.fullName}**${targetDay ? ` на **${targetDay}**` : ''} у розкладі занять ННІФТКН пар не знайдено.`;
     }
     return null;
   }
@@ -521,19 +553,40 @@ async function tryTeacherCardFastPath(message) {
   if (isRememberCommand(lower) || /(пар|розклад|груп|залік|екзамен)/i.test(lower)) return null;
 
   const tokensCount = message.replace(/[?!.,:;"'()«»—–-]/g, ' ').trim().split(/\s+/).length;
-  if (tokensCount > 4) return null;
+  if (tokensCount > 5) return null;
 
   const verified = await resolveVerifiedTeacher(message);
   if (!verified) return null;
 
-  const [rows, studentNotes] = await Promise.all([
+  const [rows, studentNotes, scheduleRows] = await Promise.all([
     supabaseGet(
-      `teachers?or=(full_name.ilike.${encodeURIComponent(verified.stem)}*,short_name.ilike.${encodeURIComponent(verified.stem)}*)&limit=6`
+      `teachers?or=(full_name.ilike.${encodeURIComponent(`*${verified.stem}*`)},short_name.ilike.${encodeURIComponent(`*${verified.stem}*`)})&limit=6`
     ),
     getCrowdNotesForStem(verified.stem),
+    supabaseGet(
+      `schedule?teacher=ilike.${encodeURIComponent(`*${verified.stem}*`)}&limit=15`
+    ),
   ]);
 
-  if (!rows || rows.length === 0) return null;
+  if (!rows || rows.length === 0) {
+    if (scheduleRows && scheduleRows.length > 0) {
+      const teacherDisplay = scheduleRows[0].teacher || verified.fullName;
+      const subjects = [...new Set(scheduleRows.map((r) => r.subject).filter(Boolean))];
+      const groups = [...new Set(scheduleRows.map((r) => r.group_name).filter(Boolean))];
+
+      const parts = [
+        `👨‍🏫 **${teacherDisplay}** — викладач ННІФТКН ЧНУ`,
+        subjects.length ? `• **Дисципліни:** ${subjects.join(', ')}` : '',
+        groups.length ? `• **Групи:** ${groups.join(', ')}` : '',
+      ].filter(Boolean);
+
+      if (studentNotes.length > 0) {
+        parts.push(`💬 **Нотатки студентів:** ${studentNotes.map((n) => `«${n}»`).join('; ')}`);
+      }
+      return parts.join('\n');
+    }
+    return null;
+  }
 
   const deduped = [];
   for (const row of rows) {
@@ -565,38 +618,39 @@ async function tryTeacherCardFastPath(message) {
   return cards.join('\n\n');
 }
 
-async function tryCrowdMemoryFastPath(message) {
-  const queryStems = getContentStems(message);
-  if (queryStems.length === 0) return null;
+async function getRelevantCrowdNotes(message) {
+  const queryStems = getContentStems(message).filter((s) => s.length >= 4);
+  if (queryStems.length === 0) return [];
 
   try {
-    const rows = await supabaseGet('crowd_memory?select=content&order=created_at.desc&limit=30');
-    if (!Array.isArray(rows) || rows.length === 0) return null;
+    const rows = await supabaseGet('crowd_memory?select=content&order=created_at.desc&limit=40');
+    if (!Array.isArray(rows) || rows.length === 0) return [];
 
-    let bestMatch = null;
-    let bestScore = 0;
+    const scored = [];
+    const seen = new Set();
 
     for (const r of rows) {
       const content = String(r.content || '').trim();
-      if (!content) continue;
-      const lowerContent = content.toLowerCase();
+      const key = content.toLowerCase();
+      if (!content || seen.has(key)) continue;
+
       let score = 0;
       for (const stem of queryStems) {
-        if (lowerContent.includes(stem)) score += 1;
+        if (key.includes(stem)) score += 1;
       }
-      if (score > bestScore) {
-        bestScore = score;
-        bestMatch = content;
+      if (score >= 1) {
+        seen.add(key);
+        scored.push({ content, score });
       }
     }
 
-    if (bestMatch && bestScore >= 1) {
-      return `За підказками студентів у базі знань: **${bestMatch}**.`;
-    }
+    return scored
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 3)
+      .map((x) => x.content);
   } catch {
-    return null;
+    return [];
   }
-  return null;
 }
 
 async function learnFromUserMessageAsync(message, embedding) {
@@ -610,9 +664,12 @@ async function learnFromUserMessageAsync(message, embedding) {
   if (!isExplicitTeach && !isStatement) return false;
 
   const normalizedFact = clean
-    .replace(/^(запамятай|запам'ятай|запам’ятай|знай що|запиши собі)[\s,.:;-]*/i, '')
+    .replace(/^(запамятай|запам'ятай|запам’ятай|знай що|запиши собі)[\s,.:;-]*(що[\s,.:;-]+)?/i, '')
     .trim();
+
   if (normalizedFact.length < 5 || isToxicOrSpam(normalizedFact)) return false;
+
+  const formattedFact = normalizedFact.charAt(0).toUpperCase() + normalizedFact.slice(1);
 
   try {
     const res = await fetch(`${SUPABASE_URL}/rest/v1/crowd_memory`, {
@@ -624,7 +681,7 @@ async function learnFromUserMessageAsync(message, embedding) {
         Prefer: 'return=minimal',
       },
       body: JSON.stringify({
-        content: normalizedFact,
+        content: formattedFact,
         embedding: embedding || null,
       }),
     });
@@ -637,15 +694,6 @@ async function learnFromUserMessageAsync(message, embedding) {
     console.error('[CROWD-MEMORY][NETWORK-ERROR]', err.message);
     return false;
   }
-}
-
-function stripThinkingMonologue(raw) {
-  if (!raw) return '';
-  const closeIdx = raw.indexOf('</think>');
-  if (closeIdx !== -1) {
-    return raw.slice(closeIdx + 8).trim();
-  }
-  return raw.replace(/<think>[\s\S]*?(<\/think>|$)/gi, '').trim();
 }
 
 export async function streamAssistantResponse({
@@ -699,69 +747,99 @@ export async function streamAssistantResponse({
     return;
   }
 
-  const crowdAnswer = await tryCrowdMemoryFastPath(message);
-  if (crowdAnswer) {
-    console.log(`[FAST-PATH:CROWD-MEMORY] ${Date.now() - startTime} мс`);
-    onChunk(crowdAnswer);
-    return;
-  }
+  const [allDeaneryUpdates, crowdNotes] = await Promise.all([
+    getAllActiveDeaneryUpdates(),
+    getRelevantCrowdNotes(message),
+  ]);
 
-  const allDeaneryUpdates = await getAllActiveDeaneryUpdates();
   const deaneryContext = allDeaneryUpdates
     .slice(0, 6)
     .map((d) => `• [${d.category}] ${d.title}: ${d.content}`)
     .join('\n');
 
-  console.log(`[LLM-GENERATE] Запуск ${OLLAMA_MODEL}...`);
+  const crowdContext = crowdNotes.length > 0
+    ? crowdNotes.map((n) => `• ${n}`).join('\n')
+    : '';
 
-  const prompt =
-    `/no_think\n` +
-    `Ти — AI Навігатор ННІФТКН ЧНУ (Чернівці, корпус №9, вул. Сторожинецька, 101). ` +
-    `Відповідай коротко, дружньо й по суті українською мовою без англійських слів і без внутрішніх роздумів.\n\n` +
-    (deaneryContext ? `Оновлення деканату:\n${deaneryContext}\n\n` : '') +
-    `Запитання студента: ${message}\n` +
-    `Відповідь українською:`;
+  console.log(`[LLM-CHAT] Запуск ${OLLAMA_MODEL} (RAG нотаток: ${crowdNotes.length})...`);
 
-  const timeoutSignal = AbortSignal.timeout(25000);
+  const systemPrompt =
+    `Ти — AI Навігатор ННІФТКН Чернівецького національного університету імені Юрія Федьковича (корпус №9, вул. Сторожинецька, 101). ` +
+    `Спілкуйся природно, по-людськи, лаконічно й українською мовою на «ти».\n\n` +
+    `ПРАВИЛА:\n` +
+    `1. Використовуй надані нижче факти з бази знань, якщо вони стосуються запитання.\n` +
+    `2. Не вигадуй номери аудиторій, прізвища викладачів, телефони чи розклад, яких немає в контексті. Якщо точних даних немає — чесно порадь звернутися в деканат (корпус №9, 3-й поверх, тел. (0372) 54-71-73).\n` +
+    `3. Якщо студент питає «Хто такий проектор?» або плутає предмет із людиною — ввічливо поясни, що це пристрій/техніка, а не людина, і за потреби додай відомий факт із контексту.\n` +
+    `4. Ніколи не пиши «Інформацію не знайдено» і не виводь службові теги <think>.` +
+    (deaneryContext ? `\n\nАктуальні оголошення деканату:\n${deaneryContext}` : '') +
+    (crowdContext ? `\n\nНотатки студентів із бази знань:\n${crowdContext}` : '');
+
+  const chatMessages = [
+    { role: 'system', content: systemPrompt },
+    ...history.slice(-4).map((m) => ({
+      role: m.role === 'assistant' ? 'assistant' : 'user',
+      content: String(m.content || ''),
+    })),
+    { role: 'user', content: message },
+  ];
+
+  // Автоматично перевіряємо, які моделі встановлені локально в Ollama
+  let activeModel = OLLAMA_MODEL;
+  try {
+    const tagsRes = await fetch(`${OLLAMA_URL}/api/tags`);
+    if (tagsRes.ok) {
+      const tagsData = await tagsRes.json();
+      const installed = (tagsData.models || []).map((m) => m.name);
+      if (installed.length > 0 && !installed.some((m) => m === activeModel || m.startsWith(activeModel + ':'))) {
+        activeModel = installed[0];
+        console.log(`[LLM-CHAT] Модель ${OLLAMA_MODEL} не знайдена локально, перемикаюсь на ${activeModel}`);
+      }
+    }
+  } catch { }
+
+  const timeoutSignal = AbortSignal.timeout(45000);
   const combinedSignal = signal
     ? AbortSignal.any([signal, timeoutSignal])
     : timeoutSignal;
 
   try {
-    const ollamaRes = await fetch(`${OLLAMA_URL}/api/generate`, {
+    const ollamaRes = await fetch(`${OLLAMA_URL}/api/chat`, {
       method: 'POST',
       signal: combinedSignal,
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        model: OLLAMA_MODEL,
-        prompt,
+        model: activeModel,
+        messages: chatMessages,
         stream: false,
-        think: false,
         keep_alive: -1,
         options: {
-          temperature: 0.4,
-          num_predict: 250,
+          temperature: 0.45,
+          num_predict: 500,
         },
       }),
     });
 
     if (!ollamaRes.ok) {
-      throw new Error(`Ollama status ${ollamaRes.status}`);
+      throw new Error(`Ollama status ${ollamaRes.status}: ${await ollamaRes.text()}`);
     }
 
     const data = await ollamaRes.json();
-    const cleanText = stripThinkingMonologue(data.response || '');
+    const rawReply = data.message?.content || '';
+    const cleanReply = rawReply
+      .replace(/<think>[\s\S]*?<\/think>/gi, '')
+      .replace(/<\/?think>/gi, '')
+      .trim();
 
-    if (cleanText) {
-      onChunk(cleanText);
+    if (cleanReply) {
+      onChunk(cleanReply);
     } else {
-      onChunk(DEANERY_FALLBACK_MESSAGE);
+      onChunk('Привіт! Я AI Навігатор ННІФТКН ЧНУ. Готовий підказати розклад, інформацію про викладачів чи відповісти на навчальні запитання — уточни, що саме цікавить!');
     }
   } catch (err) {
     if (err.name === 'AbortError' && signal?.aborted) return;
-    console.warn(`[LLM-TIMEOUT/FALLBACK] ${err.message} (${Date.now() - startTime} мс)`);
+    console.warn(`[LLM-FALLBACK] ${err.message} (${Date.now() - startTime} мс)`);
     onChunk(DEANERY_FALLBACK_MESSAGE);
   }
 
-  console.log(`[LLM-GENERATE] Завершено за ${Date.now() - startTime} мс`);
+  console.log(`[LLM-CHAT] Завершено за ${Date.now() - startTime} мс`);
 }

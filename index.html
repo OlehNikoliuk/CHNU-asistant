@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Навчально-науковий інститут фізико-технічних та комп'ютерних наук ЧНУ</title>
+    <link rel="preconnect" href="https://media.chnu.edu.ua">
+    <link rel="stylesheet" type="text/css" href="https://media.chnu.edu.ua/client/bundle.css?v=20260421" />
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background-color: #f1f5f9;
+            color: #1e293b;
+        }
+
+        /* Верхня темно-синя смужка контактів 1-в-1 як на ptcsi.chnu.edu.ua */
+        .chnu-topbar {
+            background: #17376e;
+            color: #ffffff;
+            font-size: 13.5px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+        }
+
+        .chnu-topbar-inner {
+            max-width: 1320px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-sizing: border-box;
+        }
+
+        .chnu-topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .chnu-topbar-left a,
+        .chnu-topbar-left span {
+            color: #ffffff;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            opacity: 0.95;
+        }
+
+        .chnu-topbar-left a:hover {
+            text-decoration: underline;
+        }
+
+        .chnu-topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-weight: 600;
+        }
+
+        .chnu-topbar-right a {
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .chnu-topbar-right a.active-lang {
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        .chnu-deanery-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            transition: background 0.2s, transform 0.15s;
+        }
+
+        .chnu-deanery-btn:hover {
+            background: #8b1820;
+            transform: scale(1.06);
+        }
+
+        .chnu-fb-circle {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: #2563eb;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        /* Головна біла шапка навігації */
+        .chnu-official-nav {
+            background: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+            position: sticky;
+            top: 0;
+            z-index: 900;
+            overflow: visible !important;
+        }
+
+        .chnu-nav-inner {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 76px;
+            position: relative;
+            box-sizing: border-box;
+            overflow: visible !important;
+        }
+
+        .chnu-brand {
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .chnu-brand img {
+            height: 46px;
+            width: auto;
+            display: block;
+        }
+
+        .chnu-menu {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            overflow: visible !important;
+        }
+
+        .chnu-menu-item {
+            position: static;
+            overflow: visible !important;
+        }
+
+        .chnu-menu-item.has-compact {
+            position: relative;
+        }
+
+        .chnu-menu-link {
+            color: #1e293b;
+            text-decoration: none;
+            font-size: 14.5px;
+            font-weight: 500;
+            padding: 27px 2px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: color 0.15s;
+            white-space: nowrap;
+        }
+
+        .chnu-menu-link svg {
+            width: 12px;
+            height: 12px;
+            stroke: #2563eb;
+            transition: transform 0.15s;
+        }
+
+        .chnu-menu-item:hover .chnu-menu-link svg {
+            transform: rotate(180deg);
+        }
+
+        .chnu-menu-link:hover,
+        .chnu-menu-link.active {
+            color: #1d4ed8;
+        }
+
+        .chnu-menu-link.active {
+            font-weight: 600;
+        }
+
+        /* Широке мега-меню */
+        .chnu-mega {
+            display: none;
+            position: absolute;
+            left: 24px;
+            right: 24px;
+            top: 76px;
+            background: #ffffff;
+            border-radius: 0 0 6px 6px;
+            box-shadow: 0 20px 45px rgba(15, 23, 42, 0.14);
+            border: 1px solid #e2e8f0;
+            border-top: 2px solid #2563eb;
+            padding: 28px 40px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px 40px;
+            z-index: 950;
+        }
+
+        .chnu-menu-item:hover>.chnu-mega {
+            display: grid !important;
+        }
+
+        .chnu-mega-col h4 {
+            margin: 0 0 12px 0;
+            font-size: 15px;
+            font-weight: 700;
+            color: #0f172a;
+            line-height: 1.35;
+        }
+
+        .chnu-mega-col a {
+            display: block;
+            color: #2563eb;
+            text-decoration: none;
+            font-size: 14px;
+            line-height: 1.45;
+            padding: 5px 0;
+        }
+
+        .chnu-mega-col a:hover {
+            color: #1e40af;
+            text-decoration: underline;
+        }
+
+        /* Компактне випадаюче меню */
+        .chnu-dropdown {
+            display: none;
+            position: absolute;
+            left: 0;
+            top: 76px;
+            min-width: 240px;
+            background: #ffffff;
+            border-radius: 0 0 6px 6px;
+            box-shadow: 0 18px 38px rgba(15, 23, 42, 0.14);
+            border: 1px solid #e2e8f0;
+            border-top: 2px solid #2563eb;
+            padding: 14px 20px;
+            z-index: 950;
+        }
+
+        .chnu-dropdown.align-right {
+            left: auto;
+            right: 0;
+            min-width: 200px;
+        }
+
+        .chnu-menu-item:hover>.chnu-dropdown {
+            display: block !important;
+        }
+
+        .chnu-dropdown a {
+            display: block;
+            color: #2563eb;
+            text-decoration: none;
+            font-size: 14px;
+            line-height: 1.45;
+            padding: 7px 0;
+        }
+
+        .chnu-dropdown a:hover {
+            color: #1e40af;
+            text-decoration: underline;
+        }
+
+        .chnu-search-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #0f172a;
+            padding: 6px;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        /* Головний банер 1-в-1 як на ptcsi.chnu.edu.ua */
+        .institute-banner {
+            width: 100%;
+            min-height: 520px;
+            background: url('https://media.chnu.edu.ua/media/dbhi5hgt/light-_wide_banner_202604092139.png?width=1920&height=832&format=webp&quality=80&hmac=5ceb37700b92b4200cb1e89eccce1db4835840e67d633dfb8c43d36093ba383d') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #ffffff;
+            padding: 40px 20px;
+            box-sizing: border-box;
+        }
+
+        .institute-banner-inner {
+            max-width: 680px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .institute-banner h1 {
+            font-size: clamp(32px, 3.5vw, 46px);
+            font-weight: 700;
+            margin: 0 0 18px 0;
+            color: #ffffff;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.78), 0 0 3px rgba(0, 0, 0, 0.95);
+            line-height: 1.2;
+            letter-spacing: 0.02em;
+            text-align: center;
+        }
+
+        .institute-banner p {
+            font-size: clamp(17px, 1.4vw, 21px);
+            margin: 0 auto;
+            max-width: 520px;
+            color: #ffffff;
+            font-weight: 500;
+            line-height: 1.35;
+            text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85), 0 0 2px rgba(0, 0, 0, 0.95);
+            text-align: center;
+        }
+
+        .main-content {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            box-sizing: border-box;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 28px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+            border: 1px solid #e2e8f0;
+        }
+
+        .card-tag {
+            color: #8b1820;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .card h2 {
+            margin: 0 0 16px 0;
+            font-size: 22px;
+            color: #1c355e;
+            line-height: 1.3;
+        }
+
+        .card p {
+            line-height: 1.6;
+            color: #475569;
+            font-size: 14.5px;
+            margin-bottom: 16px;
+        }
+
+        .director-box {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-top: 24px;
+            padding: 16px 20px;
+            background: #f8fafc;
+            border-radius: 12px;
+            border-left: 5px solid #1c355e;
+        }
+
+        .director-box img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #1c355e;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .director-info h4 {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 700;
+            color: #1c355e;
+        }
+
+        .director-info p {
+            margin: 4px 0 0 0;
+            font-size: 12.5px;
+            color: #64748b;
+            line-height: 1.4;
+        }
+
+        .news-item {
+            padding: 14px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .news-item:last-child {
+            border-bottom: none;
+        }
+
+        .news-date {
+            font-size: 11px;
+            font-weight: 700;
+            color: #8b1820;
+            margin-bottom: 4px;
+        }
+
+        .news-title {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #1c355e;
+            line-height: 1.4;
+            display: block;
+            text-decoration: none;
+        }
+
+        /* AI-ВІДЖЕТ */
+        .ai-assistant-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 62px;
+            height: 62px;
+            background: linear-gradient(135deg, #1c355e 0%, #8b1820 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 25px rgba(28, 53, 94, 0.45);
+            cursor: pointer;
+            z-index: 99999;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid #ffffff;
+        }
+
+        .ai-assistant-btn:hover {
+            transform: scale(1.08) translateY(-3px);
+        }
+
+        .ai-assistant-btn svg {
+            width: 30px;
+            height: 30px;
+            fill: #ffffff;
+        }
+
+        .ai-assistant-badge {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            background: #f8c200;
+            color: #122442;
+            font-size: 10px;
+            font-weight: 900;
+            padding: 3px 6px;
+            border-radius: 10px;
+            border: 2px solid #ffffff;
+        }
+
+        .ai-chat-modal {
+            position: fixed;
+            bottom: 105px;
+            right: 30px;
+            width: 420px;
+            max-width: calc(100vw - 40px);
+            height: 580px;
+            max-height: calc(100vh - 130px);
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 16px 45px rgba(0, 0, 0, 0.25);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 100000;
+            border: 1px solid #cbd5e1;
+        }
+
+        .ai-chat-modal.active {
+            display: flex;
+        }
+
+        .ai-chat-header {
+            background: #1c355e;
+            color: #ffffff;
+            padding: 16px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 3px solid #8b1820;
+        }
+
+        .ai-chat-header-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .ai-avatar-icon {
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ai-avatar-icon svg {
+            width: 20px;
+            height: 20px;
+            fill: #f8c200;
+        }
+
+        .ai-chat-header-info h4 {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .ai-chat-header-info p {
+            margin: 0;
+            font-size: 11px;
+            color: #94a3b8;
+        }
+
+        .ai-btn-close {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+            display: flex;
+        }
+
+        .ai-btn-close svg {
+            width: 18px;
+            height: 18px;
+            fill: #fff;
+            opacity: 0.8;
+        }
+
+        .ai-btn-close:hover svg {
+            opacity: 1;
+        }
+
+        .ai-chat-body {
+            flex: 1;
+            padding: 16px;
+            background: #f8fafc;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .ai-msg-bubble {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            padding: 12px 14px;
+            border-radius: 14px 14px 14px 3px;
+            font-size: 13px;
+            line-height: 1.5;
+            color: #1e293b;
+        }
+
+        .ai-quick-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .ai-quick-tag-btn {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 6px 12px;
+            border-radius: 16px;
+            font-size: 11.5px;
+            font-weight: 600;
+            color: #1c355e;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .ai-quick-tag-btn:hover {
+            background: #1c355e;
+            color: #ffffff;
+            border-color: #1c355e;
+        }
+
+        /* Живе автодоповнення груп і викладачів */
+        .ai-autocomplete-box {
+            display: none;
+            position: absolute;
+            bottom: 64px;
+            left: 14px;
+            right: 14px;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            box-shadow: 0 -8px 25px rgba(15, 23, 42, 0.16);
+            max-height: 210px;
+            overflow-y: auto;
+            z-index: 100001;
+        }
+
+        .ai-autocomplete-item {
+            padding: 9px 14px;
+            font-size: 12.5px;
+            color: #1e293b;
+            cursor: pointer;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .ai-autocomplete-item:last-child {
+            border-bottom: none;
+        }
+
+        .ai-autocomplete-item:hover {
+            background: #eff6ff;
+            color: #1c355e;
+        }
+
+        .ai-ac-badge {
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 8px;
+            background: #e2e8f0;
+            color: #475569;
+            flex-shrink: 0;
+        }
+
+        .ai-preview-bar {
+            display: none;
+            padding: 6px 14px;
+            background: #e2e8f0;
+            font-size: 11.5px;
+            color: #1e293b;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #cbd5e1;
+        }
+
+        .ai-preview-bar button {
+            background: none;
+            border: none;
+            color: #ef4444;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .ai-chat-footer {
+            padding: 12px 14px;
+            background: #ffffff;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .ai-chat-input {
+            flex: 1;
+            padding: 10px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 20px;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .ai-chat-input:focus {
+            border-color: #1c355e;
+        }
+
+        .ai-btn-action {
+            background: #1c355e;
+            border: none;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: background 0.15s;
+        }
+
+        .ai-btn-action:hover {
+            background: #8b1820;
+        }
+
+        .ai-btn-action:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        .ai-btn-action svg {
+            width: 17px;
+            height: 17px;
+            fill: #ffffff;
+        }
+
+        @media (max-width: 1024px) {
+            .chnu-menu {
+                display: none;
+            }
+        }
+
+        @media (max-width: 850px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="chnu-topbar">
+        <div class="chnu-topbar-inner">
+            <div class="chnu-topbar-left">
+                <a href="mailto:iftcs@chnu.edu.ua">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                    </svg>
+                    iftcs@chnu.edu.ua
+                </a>
+                <span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    м.Чернівці, вул.Сторожинецька, 101
+                </span>
+            </div>
+            <div class="chnu-topbar-right">
+                <a href="https://ptcsi.chnu.edu.ua/en/" target="_blank" rel="noopener">ENG</a>
+                <a href="/" class="active-lang">UKR</a>
+                <a href="/deanery" class="chnu-deanery-btn" title="Панель керування деканату" aria-label="Панель керування деканату">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    </svg>
+                </a>
+                <a href="https://www.facebook.com/" target="_blank" rel="noopener" class="chnu-fb-circle"
+                    aria-label="Facebook">f</a>
+            </div>
+        </div>
+    </div>
+
+    <nav class="chnu-official-nav" aria-label="Головна навігація ЧНУ">
+        <div class="chnu-nav-inner">
+            <a class="chnu-brand" href="https://ptcsi.chnu.edu.ua/" target="_blank" rel="noopener">
+                <img src="https://media.chnu.edu.ua/media/ujunhcye/logo-chnu-header.svg"
+                    alt="Чернівецький національний університет імені Юрія Федьковича">
+            </a>
+
+            <ul class="chnu-menu">
+                <li class="chnu-menu-item">
+                    <a class="chnu-menu-link active" href="/">Головна</a>
+                </li>
+
+                <li class="chnu-menu-item">
+                    <a class="chnu-menu-link" href="https://ptcsi.chnu.edu.ua/pro-instytut/" target="_blank"
+                        rel="noopener">
+                        Про інститут <svg viewBox="0 0 24 24" fill="none" stroke-width="2.3" stroke-linecap="round"
+                            stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </a>
+                    <div class="chnu-mega">
+                        <div class="chnu-mega-col">
+                            <h4>Загальні відомості</h4>
+                            <a href="https://ptcsi.chnu.edu.ua/pro-instytut/ofitsiina-informatsiia/" target="_blank"
+                                rel="noopener">Офіційна інформація</a>
+                            <a href="https://ptcsi.chnu.edu.ua/pro-instytut/administratsiia/" target="_blank"
+                                rel="noopener">Адміністрація</a>
+                            <a href="https://ptcsi.chnu.edu.ua/pro-instytut/kafedry/" target="_blank"
+                                rel="noopener">Кафедри</a>
+                            <a href="https://ptcsi.chnu.edu.ua/pro-instytut/kontakty/" target="_blank"
+                                rel="noopener">Контакти</a>
+                        </div>
+                        <div class="chnu-mega-col">
+                            <h4>Органи управління та самоврядування</h4>
+                            <a href="https://ptcsi.chnu.edu.ua/pro-instytut/vchena-rada/" target="_blank"
+                                rel="noopener">Вчена рада</a>
+                            <a href="https://ptcsi.chnu.edu.ua/pro-instytut/metodychna-rada/" target="_blank"
+                                rel="noopener">Методична рада</a>
+                            <a href="https://ptcsi.chnu.edu.ua/pro-instytut/profspilkova-orhanizatsiia/" target="_blank"
+                                rel="noopener">Профспілкова організація</a>
+                            <a href="https://ptcsi.chnu.edu.ua/pro-instytut/etychna-komisiia/" target="_blank"
+                                rel="noopener">Етична комісія</a>
+                        </div>
+                        <div class="chnu-mega-col">
+                            <h4>Важливо</h4>
+                            <a href="https://ptcsi.chnu.edu.ua/pro-instytut/akademichna-dobrochesnist/" target="_blank"
+                                rel="noopener">Академічна доброчесність</a>
+                            <a href="https://www.chnu.edu.ua/universytet/struktura/sotsialno-psykholohichnyi-tsentr/"
+                                target="_blank" rel="noopener">Соціально-психологічний центр ЧНУ</a>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="chnu-menu-item has-compact">
+                    <a class="chnu-menu-link" href="https://ptcsi.chnu.edu.ua/istoriia-ta-knyha-pamiati/"
+                        target="_blank" rel="noopener">
+                        Історія та книга пам'яті <svg viewBox="0 0 24 24" fill="none" stroke-width="2.3"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </a>
+                    <div class="chnu-dropdown">
+                        <a href="https://ptcsi.chnu.edu.ua/istoriia-ta-knyha-pamiati/istoriia-instytutu/"
+                            target="_blank" rel="noopener">Історія інституту</a>
+                        <a href="https://ptcsi.chnu.edu.ua/istoriia-ta-knyha-pamiati/knyha-pamiati/" target="_blank"
+                            rel="noopener">Книга пам'яті</a>
+                        <a href="https://ptcsi.chnu.edu.ua/istoriia-ta-knyha-pamiati/istorii-uspikhu/" target="_blank"
+                            rel="noopener">Історії успіху</a>
+                        <a href="https://ptcsi.chnu.edu.ua/istoriia-ta-knyha-pamiati/asotsiatsiia-vypusknykiv/"
+                            target="_blank" rel="noopener">Асоціація випускників</a>
+                        <a href="https://ptcsi.chnu.edu.ua/istoriia-ta-knyha-pamiati/vidhuky/" target="_blank"
+                            rel="noopener">Відгуки</a>
+                    </div>
+                </li>
+
+                <li class="chnu-menu-item has-compact">
+                    <a class="chnu-menu-link" href="https://ptcsi.chnu.edu.ua/diialnist-instytutu/" target="_blank"
+                        rel="noopener">
+                        Діяльність інституту <svg viewBox="0 0 24 24" fill="none" stroke-width="2.3"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </a>
+                    <div class="chnu-dropdown">
+                        <a href="https://ptcsi.chnu.edu.ua/diialnist-instytutu/mizhnarodna/" target="_blank"
+                            rel="noopener">Міжнародна</a>
+                        <a href="https://ptcsi.chnu.edu.ua/diialnist-instytutu/naukova/" target="_blank"
+                            rel="noopener">Наукова</a>
+                        <a href="https://ptcsi.chnu.edu.ua/diialnist-instytutu/navchalno-metodychna/" target="_blank"
+                            rel="noopener">Навчально-методична</a>
+                        <a href="https://ptcsi.chnu.edu.ua/diialnist-instytutu/orhanizatsiino-vykhovna/" target="_blank"
+                            rel="noopener">Організаційно-виховна</a>
+                        <a href="https://ptcsi.chnu.edu.ua/diialnist-instytutu/kataloh-naukovykh-rozrobok/"
+                            target="_blank" rel="noopener">Каталог наукових розробок</a>
+                        <a href="https://ptcsi.chnu.edu.ua/diialnist-instytutu/akademichna-mobilnist/" target="_blank"
+                            rel="noopener">Академічна мобільність</a>
+                        <a href="https://ptcsi.chnu.edu.ua/diialnist-instytutu/hranty/" target="_blank"
+                            rel="noopener">Гранти</a>
+                    </div>
+                </li>
+
+                <li class="chnu-menu-item">
+                    <a class="chnu-menu-link" href="https://ptcsi.chnu.edu.ua/studentu/" target="_blank" rel="noopener">
+                        Студенту <svg viewBox="0 0 24 24" fill="none" stroke-width="2.3" stroke-linecap="round"
+                            stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </a>
+                    <div class="chnu-mega">
+                        <div class="chnu-mega-col">
+                            <h4>Навчання</h4>
+                            <a href="https://moodle.chnu.edu.ua/" target="_blank" rel="noopener">Дистанційне
+                                навчання</a>
+                            <a href="https://www.chnu.edu.ua/osvita/vybirkovi-dystsypliny/" target="_blank"
+                                rel="noopener">Загальноуніверситетський каталог вибіркових дисциплін</a>
+                            <a href="https://ptcsi.chnu.edu.ua/studentu/oplata-za-navchannia/" target="_blank"
+                                rel="noopener">Оплата за навчання</a>
+                            <a href="/schedule">Розклад занять та заліково-екзаменаційних сесій</a>
+                        </div>
+                        <div class="chnu-mega-col">
+                            <h4>Освітні програми за спеціальностями<br>НН ІФТКН</h4>
+                            <a href="https://ptcsi.chnu.edu.ua/studentu/op-bakalavr/" target="_blank" rel="noopener">ОР
+                                Бакалавр</a>
+                            <a href="https://ptcsi.chnu.edu.ua/studentu/op-mahistr/" target="_blank" rel="noopener">ОР
+                                Магістр</a>
+                            <a href="https://ptcsi.chnu.edu.ua/studentu/aspirantura/" target="_blank"
+                                rel="noopener">Аспірантура</a>
+                        </div>
+                        <div class="chnu-mega-col">
+                            <h4>Студентське самоврядування та організації</h4>
+                            <a href="https://ptcsi.chnu.edu.ua/studentu/studentskyi-parlament/" target="_blank"
+                                rel="noopener">Студентський парламент</a>
+                            <a href="https://ptcsi.chnu.edu.ua/studentu/studentska-profspilkova-orhanizatsiia/"
+                                target="_blank" rel="noopener">Студентська профспілкова організація</a>
+                            <a href="https://ptcsi.chnu.edu.ua/studentu/studentska-rada/" target="_blank"
+                                rel="noopener">Студентська рада</a>
+                            <a href="https://ptcsi.chnu.edu.ua/studentu/studentski-tovarystva-hurtky/" target="_blank"
+                                rel="noopener">Студентські товариства/гуртки</a>
+                            <a href="https://ptcsi.chnu.edu.ua/studentu/studentska-naukova-konferentsiia/"
+                                target="_blank" rel="noopener">Студентська наукова конференція</a>
+                        </div>
+                        <div class="chnu-mega-col">
+                            <h4>Гуртожиток</h4>
+                            <a href="https://www.chnu.edu.ua/universytet/struktura/studmistechko/" target="_blank"
+                                rel="noopener">Студмістечко</a>
+                            <a href="https://ptcsi.chnu.edu.ua/studentu/spysky-studentiv-poselenykh-u-hurtozhytky/"
+                                target="_blank" rel="noopener">Списки студентів, поселених у гуртожитки</a>
+                            <a href="https://ptcsi.chnu.edu.ua/studentu/oplata-za-hurtozhytok/" target="_blank"
+                                rel="noopener">Оплата за гуртожиток</a>
+                        </div>
+                        <div class="chnu-mega-col">
+                            <h4>Корисні посилання</h4>
+                            <a href="https://ptcsi.chnu.edu.ua/studentu/normatyvni-dokumenty/" target="_blank"
+                                rel="noopener">Нормативні документи</a>
+                            <a href="https://ptcsi.chnu.edu.ua/studentu/reitynhovi-spysky/" target="_blank"
+                                rel="noopener">Рейтингові списки</a>
+                            <a href="https://ptcsi.chnu.edu.ua/pro-instytut/akademichna-dobrochesnist/" target="_blank"
+                                rel="noopener">Академічна доброчесність</a>
+                            <a href="https://ptcsi.chnu.edu.ua/studentu/dyversii-terorystychni-akty/" target="_blank"
+                                rel="noopener">Диверсії, терористичні акти</a>
+                            <a href="https://ptcsi.chnu.edu.ua/studentu/opytuvalnyk-dlia-studentiv/" target="_blank"
+                                rel="noopener">Опитувальник для студентів</a>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="chnu-menu-item">
+                    <a class="chnu-menu-link" href="https://ptcsi.chnu.edu.ua/abituriientu/" target="_blank"
+                        rel="noopener">
+                        Абітурієнту <svg viewBox="0 0 24 24" fill="none" stroke-width="2.3" stroke-linecap="round"
+                            stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </a>
+                    <div class="chnu-mega">
+                        <div class="chnu-mega-col">
+                            <h4>Загальна інформація</h4>
+                            <a href="https://vstup.chnu.edu.ua/" target="_blank" rel="noopener">Приймальна комісія</a>
+                            <a href="https://vstup.chnu.edu.ua/umovy-vstupu/" target="_blank" rel="noopener">Умови
+                                вступу</a>
+                            <a href="https://vstup.chnu.edu.ua/vartist-navchannia/" target="_blank"
+                                rel="noopener">Вартість навчання</a>
+                            <a href="https://vstup.chnu.edu.ua/litsenziini-obsiahy/" target="_blank"
+                                rel="noopener">Ліцензійні обсяги</a>
+                        </div>
+                        <div class="chnu-mega-col">
+                            <h4>Спеціальності та освітні програми</h4>
+                            <a href="https://ptcsi.chnu.edu.ua/studentu/op-bakalavr/" target="_blank" rel="noopener">ОР
+                                Бакалавр</a>
+                            <a href="https://ptcsi.chnu.edu.ua/studentu/op-mahistr/" target="_blank" rel="noopener">ОР
+                                Магістр</a>
+                            <a href="https://ptcsi.chnu.edu.ua/studentu/aspirantura/" target="_blank"
+                                rel="noopener">Аспірантура</a>
+                        </div>
+                        <div class="chnu-mega-col">
+                            <h4>Корисні посилання</h4>
+                            <a href="https://vstup.chnu.edu.ua/" target="_blank" rel="noopener">Абітурієнту ЧНУ</a>
+                            <a href="https://www.chnu.edu.ua/universytet/struktura/studmistechko/" target="_blank"
+                                rel="noopener">Студмістечко</a>
+                            <a href="https://ptcsi.chnu.edu.ua/studentu/spysky-studentiv-poselenykh-u-hurtozhytky/"
+                                target="_blank" rel="noopener">Списки студентів, поселених у гуртожитки</a>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="chnu-menu-item has-compact">
+                    <a class="chnu-menu-link" href="https://ptcsi.chnu.edu.ua/novyny/" target="_blank" rel="noopener">
+                        Новини <svg viewBox="0 0 24 24" fill="none" stroke-width="2.3" stroke-linecap="round"
+                            stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </a>
+                    <div class="chnu-dropdown align-right">
+                        <a href="https://ptcsi.chnu.edu.ua/novyny/" target="_blank" rel="noopener">Загальні новини</a>
+                        <a href="https://ptcsi.chnu.edu.ua/novyny/zaproponuvaty-novynu/" target="_blank"
+                            rel="noopener">Запропонувати новину</a>
+                    </div>
+                </li>
+            </ul>
+
+            <a href="https://ptcsi.chnu.edu.ua/" target="_blank" rel="noopener" class="chnu-search-btn"
+                title="Пошук на сайті ЧНУ">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+            </a>
+        </div>
+    </nav>
+
+    <section class="institute-banner">
+        <div class="institute-banner-inner">
+            <h1>НАВЧАЛЬНО-<br>НАУКОВИЙ ІНСТИТУТ<br>ФІЗИКО-ТЕХНІЧНИХ ТА<br>КОМП'ЮТЕРНИХ НАУК</h1>
+            <p>Чернівецького національного університету імені<br>Юрія Федьковича</p>
+        </div>
+    </section>
+
+    <main class="main-content">
+        <div class="card">
+            <div class="card-tag">Про підрозділ</div>
+            <h2>Спільнота інженерних та інформаційних технологій</h2>
+            <p>ННІФТКН об'єднує кафедри комп'ютерних систем і мереж, кореляційної оптики, радіотехніки, термоелектрики
+                та інформаційно-вимірювальних систем. Тут формуються фахівці майбутнього в галузях апаратного
+                забезпечення, мережевих систем та передових цифрових розробок.</p>
+
+            <div class="director-box">
+                <img src="./shpatar.jpg"
+                    onerror="this.src='https://media.chnu.edu.ua/media/mc2g4ke0/shpatar-pm.jpg?width=160&height=160&format=webp&quality=80'"
+                    alt="Шпатар П.М.">
+                <div class="director-info">
+                    <h4>Шпатар Петро Михайлович</h4>
+                    <p>Директор Навчально-наукового інституту фізико-технічних та комп'ютерних наук ЧНУ</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-tag">Кафедри & Новини</div>
+            <h2>Події інституту</h2>
+            <div class="news-item">
+                <div class="news-date">24 серпня 2026</div>
+                <div class="news-title">Наскрізна підготовка фахівців з метрології: співпраця кафедри кореляційної
+                    оптики та стандартизації.</div>
+            </div>
+            <div class="news-item">
+                <div class="news-date">22 липня 2026</div>
+                <div class="news-title">Положення про навчально-науковий інститут фізико-технічних та комп'ютерних наук.
+                </div>
+            </div>
+            <div class="news-item">
+                <div class="news-date">10 липня 2026</div>
+                <div class="news-title">Практика студентів ННІФТКН у галузі сучасних вимірювальних та комп'ютерних
+                    технологій.</div>
+            </div>
+        </div>
+    </main>
+
+    <!-- КНОПКА ВИКЛИКУ ВІДЖЕТА -->
+    <div class="ai-assistant-btn" onclick="toggleAiAssistant()" title="AI Навігатор ННІФТКН">
+        <svg viewBox="0 0 24 24">
+            <path
+                d="M12 1a9 9 0 0 0-9 9v7c0 1.66 1.34 3 3 3h3v-8H5v-2a7 7 0 0 1 14 0v2h-4v8h4c.55 0 1-.45 1-1v-3.28A8.995 8.995 0 0 0 12 1zm-5 13H5v-2h2v2zm12 0h-2v-2h2v2zm-7 5.91c-2.79-.47-5-2.87-5-5.91h2c0 2.21 1.79 4 4 4v1.91z" />
+            <circle cx="12" cy="11" r="3" />
+        </svg>
+        <span class="ai-assistant-badge">AI</span>
+    </div>
+
+    <!-- МОДАЛЬНЕ ВІКНО ЧАТУ -->
+    <div class="ai-chat-modal" id="aiAssistantModal">
+        <div class="ai-chat-header">
+            <div class="ai-chat-header-info">
+                <div class="ai-avatar-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M12 2a5 5 0 1 0 5 5 5 5 0 0 0-5-5zm0 8a3 3 0 1 1 3-3 3 3 0 0 1-3 3zm9 11v-1a7 7 0 0 0-14 0v1z" />
+                    </svg>
+                </div>
+                <div>
+                    <h4>AI Навігатор ННІФТКН</h4>
+                    <p>Підключено до бази знань інституту</p>
+                </div>
+            </div>
+            <button class="ai-btn-close" onclick="toggleAiAssistant()">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+                </svg>
+            </button>
+        </div>
+
+        <div class="ai-chat-body" id="aiChatBody">
+            <div class="ai-msg-bubble">Вітаю! Я цифровий помічник деканату ННІФТКН. Можу підказати пари викладачів,
+                розклад групи, сітку дзвінків або розпізнати фотографію оголошення зі стенду.</div>
+            <div class="ai-quick-tags">
+                <button class="ai-quick-tag-btn" onclick="quickFill('Де знаходиться деканат?')">📍 Деканат
+                    ННІФТКН</button>
+                <button class="ai-quick-tag-btn" onclick="quickFill('Розклад дзвінків')">⏰ Сітка дзвінків</button>
+            </div>
+            <div id="aiSearchResults"></div>
+        </div>
+
+        <!-- Живе автодоповнення груп і викладачів -->
+        <div id="aiAutocompleteBox" class="ai-autocomplete-box"></div>
+
+        <!-- Панель прикріпленого зображення -->
+        <div id="aiImagePreviewBar" class="ai-preview-bar">
+            <span>📷 Зображення додано (оптимізовано)</span>
+            <button type="button" onclick="removeAttachedImage()">✕ Прибрати</button>
+        </div>
+
+        <div class="ai-chat-footer">
+            <input type="file" id="aiImageInput" accept="image/*" style="display: none;"
+                onchange="handleImageSelected(event)">
+
+            <button type="button" class="ai-btn-action" style="background:#475569;" title="Прикріпити фото розкладу"
+                onclick="document.getElementById('aiImageInput').click()">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z" />
+                </svg>
+            </button>
+
+            <input type="text" id="aiQueryInput" class="ai-chat-input" autocomplete="off"
+                placeholder="Введіть групу, прізвище або запит..." onkeydown="if(event.key==='Enter') executeAiQuery()">
+
+            <button type="button" class="ai-btn-action" id="aiSendBtn" onclick="executeAiQuery()">
+                <svg viewBox="0 0 24 24">
+                    <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let dialogHistory = [];
+        let attachedImageBase64 = null;
+        let autocompleteItems = [];
+
+        function formatBotMarkdown(rawText) {
+            const escaped = rawText
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+
+            return escaped
+                // Клікабельні посилання [Текст](https://...) без відображення самої URL-адреси
+                .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;font-weight:600;text-decoration:underline;">$1</a>')
+                // Жирний текст **...**
+                .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+                // Курсив *...*
+                .replace(/\*([^*]+?)\*/g, '<em>$1</em>');
+        }
+
+        // Підвантаження списку груп та викладачів для живих підказок під час вводу
+        (async function loadAutocompleteData() {
+            const items = [];
+            const seen = new Set();
+
+            for (const file of ['/schedule_2026.json', '/schedule.json']) {
+                try {
+                    const res = await fetch(file);
+                    if (!res.ok) continue;
+                    const data = await res.json();
+                    const groups = Array.isArray(data) ? data.map(x => x.group || x.name) : Object.keys(data);
+                    for (const g of groups) {
+                        const clean = String(g || '').trim();
+                        if (clean && !seen.has('g:' + clean)) {
+                            seen.add('g:' + clean);
+                            items.push({
+                                match: clean.toLowerCase(),
+                                label: `${clean} група — розклад`,
+                                query: `Розклад занять ${clean} групи`,
+                                type: 'Група'
+                            });
+                        }
+                    }
+                    if (items.length > 0) break;
+                } catch { }
+            }
+
+            try {
+                const res = await fetch('/teachers_directory.json');
+                if (res.ok) {
+                    const data = await res.json();
+                    const list = Array.isArray(data) ? data : (data.teachers || Object.values(data));
+                    for (const t of list) {
+                        const name = String(typeof t === 'string' ? t : (t.name || t.full_name || t.pib || '')).trim();
+                        if (name && !seen.has('t:' + name)) {
+                            seen.add('t:' + name);
+                            items.push({
+                                match: name.toLowerCase(),
+                                label: name,
+                                query: `Розклад викладача ${name}`,
+                                type: 'Викладач'
+                            });
+                        }
+                    }
+                }
+            } catch { }
+
+            autocompleteItems = items;
+        })();
+
+        const queryInputEl = document.getElementById('aiQueryInput');
+        const acBoxEl = document.getElementById('aiAutocompleteBox');
+
+        queryInputEl.addEventListener('input', () => {
+            const val = queryInputEl.value.trim().toLowerCase();
+            if (val.length < 2 || autocompleteItems.length === 0) {
+                acBoxEl.style.display = 'none';
+                return;
+            }
+
+            const matches = autocompleteItems
+                .filter(item => item.match.includes(val))
+                .slice(0, 7);
+
+            if (matches.length === 0) {
+                acBoxEl.style.display = 'none';
+                return;
+            }
+
+            acBoxEl.innerHTML = '';
+            for (const m of matches) {
+                const row = document.createElement('div');
+                row.className = 'ai-autocomplete-item';
+                row.innerHTML = `<span>${m.label}</span><span class="ai-ac-badge">${m.type}</span>`;
+                row.onclick = () => {
+                    acBoxEl.style.display = 'none';
+                    queryInputEl.value = m.query;
+                    executeAiQuery();
+                };
+                acBoxEl.appendChild(row);
+            }
+            acBoxEl.style.display = 'block';
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!acBoxEl.contains(e.target) && e.target !== queryInputEl) {
+                acBoxEl.style.display = 'none';
+            }
+        });
+
+        function toggleAiAssistant() {
+            const modal = document.getElementById('aiAssistantModal');
+            modal.classList.toggle('active');
+            if (modal.classList.contains('active')) {
+                document.getElementById('aiQueryInput').focus();
+            }
+        }
+
+        function quickFill(text) {
+            acBoxEl.style.display = 'none';
+            document.getElementById('aiQueryInput').value = text;
+            executeAiQuery();
+        }
+
+        function handleImageSelected(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function (evt) {
+                const img = new Image();
+                img.onload = function () {
+                    const canvas = document.createElement('canvas');
+                    const maxDim = 800;
+                    let w = img.width;
+                    let h = img.height;
+
+                    if (w > h && w > maxDim) {
+                        h = Math.round((h * maxDim) / w);
+                        w = maxDim;
+                    } else if (h > maxDim) {
+                        w = Math.round((w * maxDim) / h);
+                        h = maxDim;
+                    }
+
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, w, h);
+
+                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.7);
+                    attachedImageBase64 = compressedDataUrl.split(',')[1];
+
+                    const previewBar = document.getElementById('aiImagePreviewBar');
+                    previewBar.style.display = 'flex';
+                };
+                img.src = evt.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removeAttachedImage() {
+            attachedImageBase64 = null;
+            document.getElementById('aiImageInput').value = '';
+            document.getElementById('aiImagePreviewBar').style.display = 'none';
+        }
+
+        async function executeAiQuery() {
+            acBoxEl.style.display = 'none';
+            const input = document.getElementById('aiQueryInput');
+            const sendBtn = document.getElementById('aiSendBtn');
+            const query = input.value.trim();
+
+            if (!query && !attachedImageBase64) return;
+
+            const resultsArea = document.getElementById('aiSearchResults');
+            const chatBody = document.getElementById('aiChatBody');
+
+            const userBubble = document.createElement('div');
+            userBubble.style.cssText = "background: #1c355e; color: #fff; padding: 10px 14px; border-radius: 12px 12px 2px 12px; margin-left: auto; max-width: 85%; font-size: 13px; margin-bottom: 8px; white-space: pre-wrap; word-break: break-word;";
+            userBubble.textContent = (query ? query : "") + (attachedImageBase64 ? (query ? "\n" : "") + "📷 [Фото розкладу/оголошення]" : "");
+            resultsArea.appendChild(userBubble);
+
+            const payloadImage = attachedImageBase64;
+            removeAttachedImage();
+            input.value = '';
+            input.disabled = true;
+            sendBtn.disabled = true;
+
+            const isStandaloneQuery = /^(Розклад викладача|Розклад занять|Де знаходиться|Розклад дзвінків|Хто такий)/i.test(query);
+            const cleanHistory = isStandaloneQuery ? [] : dialogHistory.slice(-2);
+            dialogHistory.push({ role: 'user', content: query || "Аналіз прикріпленого зображення" });
+
+            const loadingCard = document.createElement('div');
+            loadingCard.style.cssText = "background: #fff; border-left: 4px solid #1c355e; padding: 10px 14px; border-radius: 6px; font-size: 12px; color: #64748b; margin-bottom: 8px;";
+            loadingCard.innerHTML = "<i>AI Навігатор опрацьовує інформацію...</i>";
+            resultsArea.appendChild(loadingCard);
+            chatBody.scrollTop = chatBody.scrollHeight;
+
+            try {
+                const response = await fetch('/api/assistant', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        message: query,
+                        query: query,
+                        image: payloadImage,
+                        history: cleanHistory
+                    })
+                });
+
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+                resultsArea.removeChild(loadingCard);
+
+                const botCard = document.createElement('div');
+                botCard.style.cssText = "background: #ffffff; border-left: 4px solid #8b1820; padding: 12px 14px; border-radius: 6px; box-shadow: 0 2px 5px rgba(0,0,0,0.06); font-size: 13px; line-height: 1.5; margin-bottom: 8px; white-space: pre-line !important; word-break: break-word;";
+                botCard.textContent = "▌";
+                resultsArea.appendChild(botCard);
+
+                const reader = response.body.getReader();
+                const decoder = new TextDecoder('utf-8');
+                let botReply = "";
+
+                while (true) {
+                    const { done, value } = await reader.read();
+                    if (done) break;
+
+                    const chunk = decoder.decode(value, { stream: true });
+                    botReply += chunk;
+                    const cleanText = botReply.replace(/<think>[\s\S]*?<\/think>/gi, '');
+                    botCard.innerHTML = formatBotMarkdown(cleanText) + " ▌";
+                    chatBody.scrollTop = chatBody.scrollHeight;
+                }
+
+                const finalCleanReply = botReply.replace(/<think>[\s\S]*?<\/think>/gi, '').trim() || "Інформацію не знайдено.";
+                botCard.innerHTML = formatBotMarkdown(finalCleanReply);
+
+            } catch (err) {
+                console.error("AI Error:", err);
+                if (loadingCard.parentNode) resultsArea.removeChild(loadingCard);
+                const errCard = document.createElement('div');
+                errCard.style.cssText = "background: #fee2e2; border-left: 4px solid #ef4444; padding: 10px 14px; border-radius: 6px; font-size: 12.5px; color: #991b1b; margin-bottom: 8px;";
+                errCard.textContent = "Помилка зв'язку з сервером. Перевірте статус у терміналі node.";
+                resultsArea.appendChild(errCard);
+            } finally {
+                input.disabled = false;
+                sendBtn.disabled = false;
+                input.focus();
+                chatBody.scrollTop = chatBody.scrollHeight;
+            }
+        }
+    </script>
+</body>
+
+</html>
