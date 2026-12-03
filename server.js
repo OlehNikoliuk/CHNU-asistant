@@ -114,6 +114,16 @@ app.post(['/api/assistant', '/api/chat', '/api/chat/stream'], async (req, res) =
   }
 });
 
+// Авторизація працівників деканату
+app.post('/api/deanery/login', (req, res) => {
+  const { password } = req.body || {};
+  const validPass = (process.env.DEANERY_PASSWORD || 'chnu2026').trim();
+  if (String(password || '').trim() === validPass) {
+    return res.json({ ok: true });
+  }
+  return res.status(401).json({ ok: false, error: 'Невірний пароль' });
+});
+
 app.get('/api/deanery/updates', async (req, res) => {
   try {
     const r = await fetch(
