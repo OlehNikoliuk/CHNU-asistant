@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Панель деканату ННІФТКН ЧНУ — Оновлення для AI Навігатора</title>
+  <style>
+    :root {
+      --primary: #7a1c24;
+      --primary-hover: #5e141a;
+      --navy: #1d2d44;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --border: #dfe4ec;
+      --text: #1e293b;
+      --muted: #64748b;
+      --success: #15803d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: var(--navy);
+      color: #fff;
+      padding: 18px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 4px solid var(--primary);
+    }
+    header h1 { font-size: 18px; font-weight: 700; letter-spacing: 0.3px; }
+    header span { font-size: 13px; color: #cbd5e1; }
+    .header-actions { display: flex; gap: 12px; align-items: center; }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.35);
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.1); }
+
+    /* Екран авторизації */
+    #loginView {
+      max-width: 400px;
+      margin: 90px auto;
+      background: var(--card);
+      padding: 32px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      border: 1px solid var(--border);
+    }
+    #loginView h2 { font-size: 20px; margin-bottom: 8px; color: var(--navy); }
+    #loginView p { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+
+    /* Основний кабінет */
+    #adminView {
+      display: none;
+      max-width: 1180px;
+      margin: 28px auto;
+      padding: 0 20px;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 24px;
+    }
+    @media (max-width: 860px) {
+      #adminView { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 24px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .card h2 {
+      font-size: 17px;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .card .subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .field { margin-bottom: 16px; }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--navy);
+    }
+    input[type="text"], input[type="password"], select, textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+      transition: border-color 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    textarea { min-height: 135px; resize: vertical; }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .status-msg {
+      margin-top: 12px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .status-msg.err { color: #dc2626; }
+    .status-msg.ok { color: var(--success); }
+
+    /* Список активних оголошень */
+    .updates-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 620px;
+      overflow-y: auto;
+    }
+    .update-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: #fafbfd;
+      position: relative;
+    }
+    .update-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #fee2e2;
+      color: var(--primary);
+    }
+    .date-text { font-size: 12px; color: var(--muted); }
+    .update-title { font-weight: 700; font-size: 14px; color: var(--navy); margin-bottom: 4px; }
+    .update-body { font-size: 13.5px; color: #334155; white-space: pre-wrap; }
+    .btn-del {
+      background: none;
+      border: none;
+      color: #dc2626;
+      font-size: 12px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .btn-del:hover { text-decoration: underline; }
+    .empty-state {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Деканат ННІФТКН ЧНУ — Панель оновлень</h1>
+      <span>Синхронізація інформації з AI Навігатором для студентів</span>
+    </div>
+    <div class="header-actions">
+      <a href="/" class="btn-outline">Відкрити сайт та чат</a>
+      <button id="logoutBtn" class="btn-outline" style="display:none;">Вийти</button>
+    </div>
+  </header>
+
+  <!-- Форма входу -->
+  <div id="loginView">
+    <h2>Вхід для працівників деканату</h2>
+    <p>Введіть пароль доступу, щоб додавати або оновлювати інформацію для студентів.</p>
+    <form id="loginForm">
+      <div class="field">
+        <label for="passwordInput">Пароль деканату</label>
+        <input type="password" id="passwordInput" placeholder="Введіть пароль..." required />
+      </div>
+      <button type="submit" class="btn-primary">Увійти в панель</button>
+      <div id="loginStatus" class="status-msg err"></div>
+    </form>
+  </div>
+
+  <!-- Робочий простір деканату -->
+  <main id="adminView">
+    <section class="card">
+      <h2>Додати нове оновлення</h2>
+      <p class="subtitle">Після натискання кнопки інформація миттєво потрапляє в базу знань AI-помічника, і студенти одразу отримують актуальні відповіді.</p>
+
+      <form id="publishForm">
+        <div class="field">
+          <label for="titleInput">Заголовок / тема</label>
+          <input type="text" id="titleInput" placeholder="Напр.: Графік заліків з Теорії кольору або Перенесення пар" required />
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="categorySelect">Категорія</label>
+            <select id="categorySelect">
+              <option value="Заліки та сесія">Заліки та сесія</option>
+              <option value="Зміни в розкладі">Зміни в розкладі</option>
+              <option value="Важливе оголошення">Важливе оголошення</option>
+              <option value="Довідки та документи">Довідки та документи</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="ttlSelect">Термін актуальності</label>
+            <select id="ttlSelect">
+              <option value="1">На сьогодні (1 день)</option>
+              <option value="7">На тиждень (7 днів)</option>
+              <option value="30" selected>На місяць (30 днів)</option>
+              <option value="0">Безстроково (на весь семестр)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="contentInput">Детальний текст для студентів</label>
+          <textarea id="contentInput" placeholder="Опишіть деталі: номер групи, предмет, дату, час, номер аудиторії чи викладача..." required></textarea>
+        </div>
+
+        <button type="submit" id="publishBtn" class="btn-primary">Опублікувати та синхронізувати з AI</button>
+        <div id="publishStatus" class="status-msg"></div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Активні оновлення в базі AI</h2>
+      <p class="subtitle">Усі записи, якими зараз керується помічник при відповідях студентам.</p>
+      <div id="updatesList" class="updates-list">
+        <div class="empty-state">Завантаження...</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'nniftkn_deanery_pass';
+    const loginView = document.getElementById('loginView');
+    const adminView = document.getElementById('adminView');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const loginForm = document.getElementById('loginForm');
+    const loginStatus = document.getElementById('loginStatus');
+    const publishForm = document.getElementById('publishForm');
+    const publishBtn = document.getElementById('publishBtn');
+    const publishStatus = document.getElementById('publishStatus');
+    const updatesList = document.getElementById('updatesList');
+
+    function getSavedPassword() {
+      return sessionStorage.getItem(STORAGE_KEY) || '';
+    }
+
+    async function loadUpdates() {
+      const pass = getSavedPassword();
+      if (!pass) return;
+
+      try {
+        const res = await fetch('/api/deanery/updates', {
+          headers: { 'x-deanery-password': pass }
+        });
+        if (res.status === 401) {
+          sessionStorage.removeItem(STORAGE_KEY);
+          showLogin();
+          return;
+        }
+        const data = await res.json();
+        renderUpdates(data.updates || []);
+      } catch (err) {
+        updatesList.innerHTML = `<div class="empty-state">Помилка завантаження: ${err.message}</div>`;
+      }
+    }
+
+    function renderUpdates(items) {
+      if (!items.length) {
+        updatesList.innerHTML = '<div class="empty-state">Поки що немає доданих оновлень. Додайте перше повідомлення ліворуч.</div>';
+        return;
+      }
+
+      updatesList.innerHTML = items.map(item => {
+        const dateStr = new Date(item.created_at).toLocaleString('uk-UA', {
+          day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
+        });
+        return `
+          <div class="update-item">
+            <div class="update-meta">
+              <div>
+                <span class="badge">${escapeHtml(item.category)}</span>
+                <span class="date-text" style="margin-left:8px;">Додано: ${dateStr}</span>
+              </div>
+              <button class="btn-del" onclick="deleteUpdate('${item.id}')">Видалити</button>
+            </div>
+            <div class="update-title">${escapeHtml(item.title)}</div>
+            <div class="update-body">${escapeHtml(item.content)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    window.deleteUpdate = async function(id) {
+      if (!confirm('Видалити це оголошення з бази асистента?')) return;
+      const res = await fetch(`/api/deanery/updates/${id}`, {
+        method: 'DELETE',
+        headers: { 'x-deanery-password': getSavedPassword() }
+      });
+      if (res.ok) loadUpdates();
+    };
+
+    function showAdmin() {
+      loginView.style.display = 'none';
+      adminView.style.display = 'grid';
+      logoutBtn.style.display = 'inline-block';
+      loadUpdates();
+    }
+
+    function showLogin() {
+      loginView.style.display = 'block';
+      adminView.style.display = 'none';
+      logoutBtn.style.display = 'none';
+    }
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      loginStatus.textContent = '';
+      const pass = document.getElementById('passwordInput').value.trim();
+
+      const res = await fetch('/api/deanery/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: pass })
+      });
+
+      if (res.ok) {
+        sessionStorage.setItem(STORAGE_KEY, pass);
+        showAdmin();
+      } else {
+        loginStatus.textContent = 'Невірний пароль. Спробуйте ще раз.';
+      }
+    });
+
+    logoutBtn.addEventListener('click', () => {
+      sessionStorage.removeItem(STORAGE_KEY);
+      showLogin();
+    });
+
+    publishForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      publishStatus.textContent = '';
+      publishBtn.disabled = true;
+      publishBtn.textContent = 'Синхронізація з AI...';
+
+      try {
+        const res = await fetch('/api/deanery/updates', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-deanery-password': getSavedPassword()
+          },
+          body: JSON.stringify({
+            title: document.getElementById('titleInput').value.trim(),
+            category: document.getElementById('categorySelect').value,
+            ttlDays: document.getElementById('ttlSelect').value,
+            content: document.getElementById('contentInput').value.trim()
+          })
+        });
+
+        const data = await res.json();
+        if (res.ok) {
+          publishStatus.className = 'status-msg ok';
+          publishStatus.textContent = 'Готово! Інформацію синхронізовано, AI вже відповідає студентам з урахуванням цих даних.';
+          publishForm.reset();
+          loadUpdates();
+        } else {
+          publishStatus.className = 'status-msg err';
+          publishStatus.textContent = data.error || 'Помилка збереження';
+        }
+      } catch (err) {
+        publishStatus.className = 'status-msg err';
+        publishStatus.textContent = err.message;
+      } finally {
+        publishBtn.disabled = false;
+        publishBtn.textContent = 'Опублікувати та синхронізувати з AI';
+      }
+    });
+
+    if (getSavedPassword()) {
+      showAdmin();
+    }
+  </script>
+</body>
+</html>

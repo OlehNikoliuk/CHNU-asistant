@@ -1,88 +1,81 @@
-// services/scheduler.js
-import fs from 'fs';
-import path from 'path';
+import { runLiveContentSync } from '../scripts/sync_live_content.js';
 
-// Завантажуємо розклад при старті сервера
-const rawSchedule = JSON.parse(
-  fs.readFileSync(path.resolve('./schedule_2026.json'), 'utf-8')
-);
+let isSyncRunning = false;
+let lastSyncResult = null;
+let lastSyncAt = null;
+let dailyTimer = null;
 
-// Мапа днів тижня для Date.getDay()
-const DAYS_MAP = [
-  'неділя',
-  'понеділок',
-  'вівторок',
-  'середа',
-  'четвер',
-  'пʼятниця',
-  'субота'
-];
-
-/**
- * Отримуємо день тижня українською
- */
-export function getDayName(targetDate = new Date()) {
-  return DAYS_MAP[targetDate.getDay()];
-}
-
-/**
- * Нормалізація назви групи (прибирає пробіли, дефіси та регістр)
- * "124-а", "124 А", "124а" -> "124а"
- */
-function normalizeGroupName(str) {
-  if (!str) return '';
-  return str.toLowerCase().replace(/[\s\-_]/g, '');
-}
-
-/**
- * Детермінований пошук пар
- */
-export function findLessons({ group, day = null, date = new Date() }) {
-  const targetDay = (day || getDayName(date)).toLowerCase().trim();
-
-  if (targetDay === 'субота' || targetDay === 'неділя') {
-    return {
-      status: 'weekend',
-      message: 'Вихідний день. Пар за розкладом немає.'
-    };
-  }
-
-  const normalizedTargetGroup = normalizeGroupName(group);
-
-  // Фільтруємо за днем та групою
-  const lessons = rawSchedule.filter((item) => {
-    const itemDay = item.day ? item.day.toLowerCase().trim() : '';
-    const itemGroup = normalizeGroupName(item.group);
-
-    const matchDay = itemDay === targetDay;
-    const matchGroup = !normalizedTargetGroup || itemGroup === normalizedTargetGroup;
-
-    return matchDay && matchGroup;
-  });
-
-  // Сортуємо строго по порядку пар (поле period)
-  lessons.sort((a, b) => (Number(a.period) || 0) - (Number(b.period) || 0));
-
-  if (lessons.length === 0) {
-    return {
-      status: 'not_found',
-      day: targetDay,
-      group: group || 'не вказано',
-      message: `На день «${targetDay}» пар для групи «${group || 'всіх'}» не знайдено.`
-    };
-  }
-
+export function getSyncStatus() {
   return {
-    status: 'ok',
-    day: targetDay,
-    group: group || 'загальний',
-    total: lessons.length,
-    lessons: lessons.map(l => ({
-      period: l.period,
-      subject: l.subject,
-      teacher: l.teacher,
-      room: l.room,
-      type: l.type
-    }))
+    isRunning: isSyncRunning,
+    lastSyncAt,
+    lastSyncResult,
   };
+}
+
+export async function triggerManualSync() {
+  if (isSyncRunning) {
+    return {
+      status: 'already_running',
+      message: 'Синхронізація вже виконується у фоні.',
+    };
+  }
+
+  isSyncRunning = true;
+  try {
+    const result = await runLiveContentSync();
+    lastSyncAt = new Date().toISOString();
+    lastSyncResult = { ok: true, ...result };
+    return {
+      status: 'completed',
+      lastSyncAt,
+      result,
+    };
+  } catch (err) {
+    lastSyncAt = new Date().toISOString();
+    lastSyncResult = { ok: false, error: err.message };
+    console.error('[SCHEDULER][ERROR] Помилка фонової синхронізації:', err);
+    return {
+      status: 'failed',
+      error: err.message,
+    };
+  } finally {
+    isSyncRunning = false;
+  }
+}
+
+/**
+ * Запускає щоденну автоматичну перевірку сайтів кафедр ЧНУ о 04:00 ранку.
+ */
+export function startDailyScheduler({ targetHour = 4, targetMinute = 0 } = {}) {
+  if (dailyTimer) {
+    clearTimeout(dailyTimer);
+  }
+
+  const scheduleNextRun = () => {
+    const now = new Date();
+    const next = new Date(now);
+    next.setHours(targetHour, targetMinute, 0, 0);
+
+    if (next <= now) {
+      next.setDate(next.getDate() + 1);
+    }
+
+    const delayMs = next.getTime() - now.getTime();
+    console.log(
+      `[SCHEDULER] Наступне автооновлення бази викладачів заплановано на ${next.toLocaleString('uk-UA')}`
+    );
+
+    dailyTimer = setTimeout(async () => {
+      await triggerManualSync();
+      scheduleNextRun();
+    }, delayMs);
+
+    // Дозволяє процесу коректно завершуватись при зупинці сервера
+    if (typeof dailyTimer.unref === 'function') {
+      dailyTimer.unref();
+    }
+  };
+
+  scheduleNextRun();
 }

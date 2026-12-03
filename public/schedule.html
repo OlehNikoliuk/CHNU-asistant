@@ -222,9 +222,25 @@
       if (window.SCHEDULE_DATA && Array.isArray(window.SCHEDULE_DATA)) {
         rawData = window.SCHEDULE_DATA;
       } else {
-        let res = await fetch('/api/schedule-raw');
-        if (!res.ok) res = await fetch('./schedule_2026.json');
-        rawData = await res.json();
+        const dataSources = ['/api/schedule-raw', './schedule_2026.json', '../schedule_2026.json'];
+        let lastError = null;
+        let loaded = false;
+        for (const source of dataSources) {
+          try {
+            const response = await fetch(source);
+            if (!response.ok) continue;
+            const data = await response.json();
+            if (!Array.isArray(data)) continue;
+            rawData = data;
+            loaded = true;
+            break;
+          } catch (error) {
+            lastError = error;
+          }
+        }
+        if (!loaded) {
+          throw lastError || new Error('Розклад не знайдено в доступних джерелах.');
+        }
       }
 
       const groups = new Set(rawData.map(x => x.group).filter(Boolean));

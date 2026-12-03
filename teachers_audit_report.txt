@@ -1,0 +1,407 @@
+CHNU Assistant — teacher data audit
+Generated: 2026-11-27 01:50:17 UTC
+
+INPUT COVERAGE
+- knowledge_base.json teacher records: 68 (missing department fields: 66)
+- teachers_directory.json teacher records: 188 (missing department fields: 0)
+- Unique schedule teacher identities: 72
+- Staff listing pages: 11; pages fetched including institute structure: 12
+
+OFFICIAL PAGE FETCH RESULTS
+- HTTP 200: https://ptcsi.chnu.edu.ua/pro-instytut/kafedry/
+- HTTP 200: http://radiotech.chnu.edu.ua/staff/ -> https://radiotech.chnu.edu.ua/staff/
+- HTTP 200: http://corropt.chnu.edu.ua/pro-kafedru/pratsivnyky/ -> https://corropt.chnu.edu.ua/pro-kafedru/pratsivnyky/
+- HTTP 200: https://cpmot.chnu.edu.ua/pratsivnyky/
+- HTTP 200: https://energy.chnu.edu.ua/pro-kafedru/spivrobitnyky/
+- HTTP 200: https://kkn.chnu.edu.ua/
+- HTTP 200: https://csn.chnu.edu.ua/employees -> https://csn.chnu.edu.ua/employees/
+- HTTP 200: https://mpuik.chnu.edu.ua/pro-nas/spivrobitnyky/
+- HTTP 200: https://pzks.chnu.edu.ua/pro-nas/spivrobitnyky-kafedry/
+- HTTP 200: https://itcp.chnu.edu.ua/pro-kafedru/spivrobitnyky/
+- HTTP 200: https://generalp.chnu.edu.ua/pro-kafedru/spivrobitnyky/
+- HTTP 200: https://termo.chnu.edu.ua/pro-nashu-kafedru/spivrobitnyky/
+
+DEPARTMENT MISMATCHES OR MISSING AFFILIATIONS
+- Ангельський [knowledge_base.json]: department is missing; official page identifies «Кафедра кореляційної оптики» (https://corropt.chnu.edu.ua/pro-kafedru/pratsivnyky/).
+- Близнюк [knowledge_base.json]: department is missing; the official page did not provide a verifiable match.
+- Богданюк [knowledge_base.json]: department is missing; the official page did not provide a verifiable match.
+- Бортник [knowledge_base.json]: department is missing; the official page did not provide a verifiable match.
+- Бурковець [knowledge_base.json]: department is missing; official page identifies «Кафедра кореляційної оптики» (https://corropt.chnu.edu.ua/pro-kafedru/pratsivnyky/).
+- Веренко [knowledge_base.json]: department is missing; official page identifies «Кафедра радіотехніки та інформаційної безпеки» (https://radiotech.chnu.edu.ua/staff/).
+- Верига [knowledge_base.json]: department is missing; official page identifies «Кафедра радіотехніки та інформаційної безпеки» (https://radiotech.chnu.edu.ua/staff/).
+- Вікторовська [knowledge_base.json]: department is missing; official page identifies «Кафедра кореляційної оптики» (https://corropt.chnu.edu.ua/pro-kafedru/pratsivnyky/).
+- Гавриляк [knowledge_base.json]: department is missing; official page identifies «Кафедра кореляційної оптики» (https://corropt.chnu.edu.ua/pro-kafedru/pratsivnyky/).
+- Галушко [knowledge_base.json]: department is missing; official page identifies «Кафедра кореляційної оптики» (https://corropt.chnu.edu.ua/pro-kafedru/pratsivnyky/).
+- Галюк [knowledge_base.json]: department is missing; official page identifies «Кафедра радіотехніки та інформаційної безпеки» (https://radiotech.chnu.edu.ua/staff/).
+- Гіков [knowledge_base.json]: department is missing; the official page did not provide a verifiable match.
+- Городинська [knowledge_base.json]: department is missing; official page identifies «Кафедра кореляційної оптики» (https://corropt.chnu.edu.ua/pro-kafedru/pratsivnyky/).
+- Горський [knowledge_base.json]: department is missing; official page identifies «Кафедра поліграфічних, мультимедійних та оптичних технологій» (https://cpmot.chnu.edu.ua/pratsivnyky/).
+- Гресь [knowledge_base.json]: department is missing; official page identifies «Кафедра радіотехніки та інформаційної безпеки» (https://radiotech.chnu.edu.ua/staff/).
+- Грималовський [knowledge_base.json]: department is missing; the official page did not provide a verifiable match.
+- Гринівський [knowledge_base.json]: department is missing; the official page did not provide a verifiable match.
+- Гуцуляк [knowledge_base.json]: department is missing; the official page did not provide a verifiable match.
+- Дворжак [knowledge_base.json]: department is missing; the official page did not provide a verifiable match.
+- Добрянський [knowledge_base.json]: department is missing; official page identifies «Кафедра поліграфічних, мультимедійних та оптичних технологій» (https://cpmot.chnu.edu.ua/pratsivnyky/).
+- Домініков [knowledge_base.json]: department is missing; official page identifies «Кафедра кореляційної оптики» (https://corropt.chnu.edu.ua/pro-kafedru/pratsivnyky/).
+- Дуболазов [knowledge_base.json]: department is missing; official page identifies «Кафедра поліграфічних, мультимедійних та оптичних технологій» (https://cpmot.chnu.edu.ua/pratsivnyky/).
+- Єрмоленко [knowledge_base.json]: department is missing; official page identifies «Кафедра кореляційної оптики» (https://corropt.chnu.edu.ua/pro-kafedru/pratsivnyky/).
+- Житарюк [knowledge_base.json]: department is missing; official page identifies «Кафедра поліграфічних, мультимедійних та оптичних технологій» (https://cpmot.chnu.edu.ua/pratsivnyky/).
+- Зенкова [knowledge_base.json]: department is missing; official page identifies «Кафедра поліграфічних, мультимедійних та оптичних технологій» (https://cpmot.chnu.edu.ua/pratsivnyky/).
+- Іванський [knowledge_base.json]: department is missing; the official page did not provide a verifiable match.
+- Кінзерська [knowledge_base.json]: department is missing; official page identifies «Кафедра поліграфічних, мультимедійних та оптичних технологій» (https://cpmot.chnu.edu.ua/pratsivnyky/).
+- Коновчук [knowledge_base.json]: department is missing; official page identifies «Кафедра кореляційної оптики» (https://corropt.chnu.edu.ua/pro-kafedru/pratsivnyky/).
+- Косован [knowledge_base.json]: department is missing; official page identifies «Кафедра радіотехніки та інформаційної безпеки» (https://radiotech.chnu.edu.ua/staff/).
+- Кривецький [knowledge_base.json]: department is missing; official page identifies «Кафедра кореляційної оптики» (https://corropt.chnu.edu.ua/pro-kafedru/pratsivnyky/).
+- Кричун [knowledge_base.json]: department is missing; the official page did not provide a verifiable match.
+- Круліковський [knowledge_base.json]: department is missing; official page identifies «Кафедра радіотехніки та інформаційної безпеки» (https://radiotech.chnu.edu.ua/staff/).
+- Курек [knowledge_base.json]: department is missing; official page identifies «Кафедра поліграфічних, мультимедійних та оптичних технологій» (https://cpmot.chnu.edu.ua/pratsivnyky/).
+- Ластівка [knowledge_base.json]: department is missing; official page identifies «Кафедра радіотехніки та інформаційної безпеки» (https://radiotech.chnu.edu.ua/staff/).
+- Ленюк [knowledge_base.json]: department is missing; the official page did not provide a verifiable match.
+- Лесінський [knowledge_base.json]: department is missing; official page identifies «Кафедра радіотехніки та інформаційної безпеки» (https://radiotech.chnu.edu.ua/staff/).
+- Літовченко [knowledge_base.json]: department is missing; the official page did not provide a verifiable match.
+- Маковійчук [knowledge_base.json]: department is missing; the official page did not provide a verifiable match.
+- Максимяк [knowledge_base.json]: department is missing; official page identifies «Кафедра кореляційної оптики» (https://corropt.chnu.edu.ua/pro-kafedru/pratsivnyky/).
+- Маханець [knowledge_base.json]: department is missing; the official page did not provide a verifiable match.
+- Мельничук [knowledge_base.json]: department is missing; the official page did not provide a verifiable match.
+- Мікірін [knowledge_base.json]: department is missing; official page identifies «Кафедра поліграфічних, мультимедійних та оптичних технологій» (https://cpmot.chnu.edu.ua/pratsivnyky/).
+- Мойсюк [knowledge_base.json]: department is missing; the official page did not provide a verifiable match.
+- Мотрич [knowledge_base.json]: department is missing; official page identifies «Кафедра поліграфічних, мультимедійних та оптичних технологій» (https://cpmot.chnu.edu.ua/pratsivnyky/).
+- Мохунь [knowledge_base.json]: department is missing; official page identifies «Кафедра кореляційної оптики» (https://corropt.chnu.edu.ua/pro-kafedru/pratsivnyky/).
+- Мудра [knowledge_base.json]: department is missing; the official page did not provide a verifiable match.
+- Огірко [knowledge_base.json]: department is missing; official page identifies «Кафедра поліграфічних, мультимедійних та оптичних технологій» (https://cpmot.chnu.edu.ua/pratsivnyky/).
+- Олар [knowledge_base.json]: department is missing; official page identifies «Кафедра поліграфічних, мультимедійних та оптичних технологій» (https://cpmot.chnu.edu.ua/pratsivnyky/).
+- Політанський [knowledge_base.json]: department is missing; official page identifies «Кафедра радіотехніки та інформаційної безпеки» (https://radiotech.chnu.edu.ua/staff/).
+- Рождественська [knowledge_base.json]: department is missing; official page identifies «Кафедра радіотехніки та інформаційної безпеки» (https://radiotech.chnu.edu.ua/staff/).
+- Рубан [knowledge_base.json]: department is missing; the official page did not provide a verifiable match.
+- Русин [knowledge_base.json]: department is missing; official page identifies «Кафедра радіотехніки та інформаційної безпеки» (https://radiotech.chnu.edu.ua/staff/).
+- Рябий [knowledge_base.json]: department is missing; official page identifies «Кафедра кореляційної оптики» (https://corropt.chnu.edu.ua/pro-kafedru/pratsivnyky/).
+- Склярчук [knowledge_base.json]: department is missing; official page identifies «Кафедра поліграфічних, мультимедійних та оптичних технологій» (https://cpmot.chnu.edu.ua/pratsivnyky/).
+- Солтис [knowledge_base.json]: department is missing; official page identifies «Кафедра поліграфічних, мультимедійних та оптичних технологій» (https://cpmot.chnu.edu.ua/pratsivnyky/).
+- Сорокатий [knowledge_base.json]: department is missing; official page identifies «Кафедра радіотехніки та інформаційної безпеки» (https://radiotech.chnu.edu.ua/staff/).
+- Сороковий [knowledge_base.json]: department is missing; the official page did not provide a verifiable match.
+- Стринадко [knowledge_base.json]: department is missing; official page identifies «Кафедра кореляційної оптики» (https://corropt.chnu.edu.ua/pro-kafedru/pratsivnyky/).
+- Струк [knowledge_base.json]: department is missing; official page identifies «Кафедра інформаційних технологій та комп’ютерної фізики» (https://itcp.chnu.edu.ua/pro-kafedru/spivrobitnyky/).
+- Танасюк [knowledge_base.json]: department is missing; official page identifies «Кафедра радіотехніки та інформаційної безпеки» (https://radiotech.chnu.edu.ua/staff/).
+- Фесів [knowledge_base.json]: department is missing; official page identifies «Кафедра кореляційної оптики» (https://corropt.chnu.edu.ua/pro-kafedru/pratsivnyky/).
+- Шпатар І.М. [knowledge_base.json]: department is missing; the official page did not provide a verifiable match.
+- Шпатар П.М. [knowledge_base.json]: department is missing; official page identifies «Кафедра радіотехніки та інформаційної безпеки» (https://radiotech.chnu.edu.ua/staff/).
+- Щукін [knowledge_base.json]: department is missing; the official page did not provide a verifiable match.
+- Юрій [knowledge_base.json]: department is missing; the official page did not provide a verifiable match.
+- Янушевський [knowledge_base.json]: department is missing; official page identifies «Кафедра програмного забезпечення комп’ютерних систем» (https://pzks.chnu.edu.ua/pro-nas/spivrobitnyky-kafedry/).
+- Рябий Павло Анатолійович [knowledge_base.json]: department «Кафедра комп'ютерних систем та мереж»; official page says «Кафедра кореляційної оптики» (https://corropt.chnu.edu.ua/pro-kafedru/pratsivnyky/).
+- Баловсяк С.В. [teachers_directory.json]: department «Кафедра інформаційних технологій та комп’ютерної фізики»; official page says «Кафедра комп'ютерних систем та мереж» (https://csn.chnu.edu.ua/employees/).
+
+POSITION / ACADEMIC-DEGREE CONFLICTS
+- None confirmed.
+
+SUSPICIOUS ABBREVIATIONS
+- None found.
+
+SCHEDULE TEACHERS MISSING FROM KNOWLEDGE_BASE.JSON
+- Галюк С.М.: appears in schedule_2026.json but not in knowledge_base.json.
+- Склярчук О.В.: appears in schedule_2026.json but not in knowledge_base.json.
+- Копач О.В.: appears in schedule_2026.json but not in knowledge_base.json.
+- Рождественська М.І.: appears in schedule_2026.json but not in knowledge_base.json.
+
+NOT VERIFIED ON FETCHED STAFF LISTINGS
+- Близнюк [knowledge_base.json]: no matching staff entry found in fetched pages.
+- Богданюк [knowledge_base.json]: no matching staff entry found in fetched pages.
+- Бортник [knowledge_base.json]: no matching staff entry found in fetched pages.
+- Гіков [knowledge_base.json]: no matching staff entry found in fetched pages.
+- Грималовський [knowledge_base.json]: no matching staff entry found in fetched pages.
+- Гринівський [knowledge_base.json]: no matching staff entry found in fetched pages.
+- Гуцуляк [knowledge_base.json]: no matching staff entry found in fetched pages.
+- Дворжак [knowledge_base.json]: no matching staff entry found in fetched pages.
+- Іванський [knowledge_base.json]: no matching staff entry found in fetched pages.
+- Кричун [knowledge_base.json]: no matching staff entry found in fetched pages.
+- Ленюк [knowledge_base.json]: no matching staff entry found in fetched pages.
+- Літовченко [knowledge_base.json]: no matching staff entry found in fetched pages.
+- Маковійчук [knowledge_base.json]: no matching staff entry found in fetched pages.
+- Маханець [knowledge_base.json]: no matching staff entry found in fetched pages.
+- Мельничук [knowledge_base.json]: no matching staff entry found in fetched pages.
+- Мойсюк [knowledge_base.json]: no matching staff entry found in fetched pages.
+- Мудра [knowledge_base.json]: no matching staff entry found in fetched pages.
+- Рубан [knowledge_base.json]: no matching staff entry found in fetched pages.
+- Сороковий [knowledge_base.json]: no matching staff entry found in fetched pages.
+- Шпатар І.М. [knowledge_base.json]: no matching staff entry found in fetched pages.
+- Щукін [knowledge_base.json]: no matching staff entry found in fetched pages.
+- Юрій [knowledge_base.json]: no matching staff entry found in fetched pages.
+
+PROPOSED KNOWLEDGE_BASE.JSON PATCH (JSON change list; not applied)
+[
+  {
+    "path": "/teachers/0/teachers/Ангельський/department",
+    "old": null,
+    "new": "Кафедра кореляційної оптики",
+    "evidence": "Official staff page https://corropt.chnu.edu.ua/pro-kafedru/pratsivnyky/"
+  },
+  {
+    "path": "/teachers/0/teachers/Бурковець/department",
+    "old": null,
+    "new": "Кафедра кореляційної оптики",
+    "evidence": "Official staff page https://corropt.chnu.edu.ua/pro-kafedru/pratsivnyky/"
+  },
+  {
+    "path": "/teachers/0/teachers/Веренко/department",
+    "old": null,
+    "new": "Кафедра радіотехніки та інформаційної безпеки",
+    "evidence": "Official staff page https://radiotech.chnu.edu.ua/staff/"
+  },
+  {
+    "path": "/teachers/0/teachers/Верига/department",
+    "old": null,
+    "new": "Кафедра радіотехніки та інформаційної безпеки",
+    "evidence": "Official staff page https://radiotech.chnu.edu.ua/staff/"
+  },
+  {
+    "path": "/teachers/0/teachers/Вікторовська/department",
+    "old": null,
+    "new": "Кафедра кореляційної оптики",
+    "evidence": "Official staff page https://corropt.chnu.edu.ua/pro-kafedru/pratsivnyky/"
+  },
+  {
+    "path": "/teachers/0/teachers/Гавриляк/department",
+    "old": null,
+    "new": "Кафедра кореляційної оптики",
+    "evidence": "Official staff page https://corropt.chnu.edu.ua/pro-kafedru/pratsivnyky/"
+  },
+  {
+    "path": "/teachers/0/teachers/Галушко/department",
+    "old": null,
+    "new": "Кафедра кореляційної оптики",
+    "evidence": "Official staff page https://corropt.chnu.edu.ua/pro-kafedru/pratsivnyky/"
+  },
+  {
+    "path": "/teachers/0/teachers/Галюк/department",
+    "old": null,
+    "new": "Кафедра радіотехніки та інформаційної безпеки",
+    "evidence": "Official staff page https://radiotech.chnu.edu.ua/staff/"
+  },
+  {
+    "path": "/teachers/0/teachers/Городинська/department",
+    "old": null,
+    "new": "Кафедра кореляційної оптики",
+    "evidence": "Official staff page https://corropt.chnu.edu.ua/pro-kafedru/pratsivnyky/"
+  },
+  {
+    "path": "/teachers/0/teachers/Горський/department",
+    "old": null,
+    "new": "Кафедра поліграфічних, мультимедійних та оптичних технологій",
+    "evidence": "Official staff page https://cpmot.chnu.edu.ua/pratsivnyky/"
+  },
+  {
+    "path": "/teachers/0/teachers/Гресь/department",
+    "old": null,
+    "new": "Кафедра радіотехніки та інформаційної безпеки",
+    "evidence": "Official staff page https://radiotech.chnu.edu.ua/staff/"
+  },
+  {
+    "path": "/teachers/0/teachers/Добрянський/department",
+    "old": null,
+    "new": "Кафедра поліграфічних, мультимедійних та оптичних технологій",
+    "evidence": "Official staff page https://cpmot.chnu.edu.ua/pratsivnyky/"
+  },
+  {
+    "path": "/teachers/0/teachers/Домініков/department",
+    "old": null,
+    "new": "Кафедра кореляційної оптики",
+    "evidence": "Official staff page https://corropt.chnu.edu.ua/pro-kafedru/pratsivnyky/"
+  },
+  {
+    "path": "/teachers/0/teachers/Дуболазов/department",
+    "old": null,
+    "new": "Кафедра поліграфічних, мультимедійних та оптичних технологій",
+    "evidence": "Official staff page https://cpmot.chnu.edu.ua/pratsivnyky/"
+  },
+  {
+    "path": "/teachers/0/teachers/Єрмоленко/department",
+    "old": null,
+    "new": "Кафедра кореляційної оптики",
+    "evidence": "Official staff page https://corropt.chnu.edu.ua/pro-kafedru/pratsivnyky/"
+  },
+  {
+    "path": "/teachers/0/teachers/Житарюк/department",
+    "old": null,
+    "new": "Кафедра поліграфічних, мультимедійних та оптичних технологій",
+    "evidence": "Official staff page https://cpmot.chnu.edu.ua/pratsivnyky/"
+  },
+  {
+    "path": "/teachers/0/teachers/Зенкова/department",
+    "old": null,
+    "new": "Кафедра поліграфічних, мультимедійних та оптичних технологій",
+    "evidence": "Official staff page https://cpmot.chnu.edu.ua/pratsivnyky/"
+  },
+  {
+    "path": "/teachers/0/teachers/Кінзерська/department",
+    "old": null,
+    "new": "Кафедра поліграфічних, мультимедійних та оптичних технологій",
+    "evidence": "Official staff page https://cpmot.chnu.edu.ua/pratsivnyky/"
+  },
+  {
+    "path": "/teachers/0/teachers/Коновчук/department",
+    "old": null,
+    "new": "Кафедра кореляційної оптики",
+    "evidence": "Official staff page https://corropt.chnu.edu.ua/pro-kafedru/pratsivnyky/"
+  },
+  {
+    "path": "/teachers/0/teachers/Косован/department",
+    "old": null,
+    "new": "Кафедра радіотехніки та інформаційної безпеки",
+    "evidence": "Official staff page https://radiotech.chnu.edu.ua/staff/"
+  },
+  {
+    "path": "/teachers/0/teachers/Кривецький/department",
+    "old": null,
+    "new": "Кафедра кореляційної оптики",
+    "evidence": "Official staff page https://corropt.chnu.edu.ua/pro-kafedru/pratsivnyky/"
+  },
+  {
+    "path": "/teachers/0/teachers/Круліковський/department",
+    "old": null,
+    "new": "Кафедра радіотехніки та інформаційної безпеки",
+    "evidence": "Official staff page https://radiotech.chnu.edu.ua/staff/"
+  },
+  {
+    "path": "/teachers/0/teachers/Курек/department",
+    "old": null,
+    "new": "Кафедра поліграфічних, мультимедійних та оптичних технологій",
+    "evidence": "Official staff page https://cpmot.chnu.edu.ua/pratsivnyky/"
+  },
+  {
+    "path": "/teachers/0/teachers/Ластівка/department",
+    "old": null,
+    "new": "Кафедра радіотехніки та інформаційної безпеки",
+    "evidence": "Official staff page https://radiotech.chnu.edu.ua/staff/"
+  },
+  {
+    "path": "/teachers/0/teachers/Лесінський/department",
+    "old": null,
+    "new": "Кафедра радіотехніки та інформаційної безпеки",
+    "evidence": "Official staff page https://radiotech.chnu.edu.ua/staff/"
+  },
+  {
+    "path": "/teachers/0/teachers/Максимяк/department",
+    "old": null,
+    "new": "Кафедра кореляційної оптики",
+    "evidence": "Official staff page https://corropt.chnu.edu.ua/pro-kafedru/pratsivnyky/"
+  },
+  {
+    "path": "/teachers/0/teachers/Мікірін/department",
+    "old": null,
+    "new": "Кафедра поліграфічних, мультимедійних та оптичних технологій",
+    "evidence": "Official staff page https://cpmot.chnu.edu.ua/pratsivnyky/"
+  },
+  {
+    "path": "/teachers/0/teachers/Мотрич/department",
+    "old": null,
+    "new": "Кафедра поліграфічних, мультимедійних та оптичних технологій",
+    "evidence": "Official staff page https://cpmot.chnu.edu.ua/pratsivnyky/"
+  },
+  {
+    "path": "/teachers/0/teachers/Мохунь/department",
+    "old": null,
+    "new": "Кафедра кореляційної оптики",
+    "evidence": "Official staff page https://corropt.chnu.edu.ua/pro-kafedru/pratsivnyky/"
+  },
+  {
+    "path": "/teachers/0/teachers/Огірко/department",
+    "old": null,
+    "new": "Кафедра поліграфічних, мультимедійних та оптичних технологій",
+    "evidence": "Official staff page https://cpmot.chnu.edu.ua/pratsivnyky/"
+  },
+  {
+    "path": "/teachers/0/teachers/Олар/department",
+    "old": null,
+    "new": "Кафедра поліграфічних, мультимедійних та оптичних технологій",
+    "evidence": "Official staff page https://cpmot.chnu.edu.ua/pratsivnyky/"
+  },
+  {
+    "path": "/teachers/0/teachers/Політанський/department",
+    "old": null,
+    "new": "Кафедра радіотехніки та інформаційної безпеки",
+    "evidence": "Official staff page https://radiotech.chnu.edu.ua/staff/"
+  },
+  {
+    "path": "/teachers/0/teachers/Рождественська/department",
+    "old": null,
+    "new": "Кафедра радіотехніки та інформаційної безпеки",
+    "evidence": "Official staff page https://radiotech.chnu.edu.ua/staff/"
+  },
+  {
+    "path": "/teachers/0/teachers/Русин/department",
+    "old": null,
+    "new": "Кафедра радіотехніки та інформаційної безпеки",
+    "evidence": "Official staff page https://radiotech.chnu.edu.ua/staff/"
+  },
+  {
+    "path": "/teachers/0/teachers/Рябий/department",
+    "old": null,
+    "new": "Кафедра кореляційної оптики",
+    "evidence": "Official staff page https://corropt.chnu.edu.ua/pro-kafedru/pratsivnyky/"
+  },
+  {
+    "path": "/teachers/0/teachers/Склярчук/department",
+    "old": null,
+    "new": "Кафедра поліграфічних, мультимедійних та оптичних технологій",
+    "evidence": "Official staff page https://cpmot.chnu.edu.ua/pratsivnyky/"
+  },
+  {
+    "path": "/teachers/0/teachers/Солтис/department",
+    "old": null,
+    "new": "Кафедра поліграфічних, мультимедійних та оптичних технологій",
+    "evidence": "Official staff page https://cpmot.chnu.edu.ua/pratsivnyky/"
+  },
+  {
+    "path": "/teachers/0/teachers/Сорокатий/department",
+    "old": null,
+    "new": "Кафедра радіотехніки та інформаційної безпеки",
+    "evidence": "Official staff page https://radiotech.chnu.edu.ua/staff/"
+  },
+  {
+    "path": "/teachers/0/teachers/Стринадко/department",
+    "old": null,
+    "new": "Кафедра кореляційної оптики",
+    "evidence": "Official staff page https://corropt.chnu.edu.ua/pro-kafedru/pratsivnyky/"
+  },
+  {
+    "path": "/teachers/0/teachers/Струк/department",
+    "old": null,
+    "new": "Кафедра інформаційних технологій та комп’ютерної фізики",
+    "evidence": "Official staff page https://itcp.chnu.edu.ua/pro-kafedru/spivrobitnyky/"
+  },
+  {
+    "path": "/teachers/0/teachers/Танасюк/department",
+    "old": null,
+    "new": "Кафедра радіотехніки та інформаційної безпеки",
+    "evidence": "Official staff page https://radiotech.chnu.edu.ua/staff/"
+  },
+  {
+    "path": "/teachers/0/teachers/Фесів/department",
+    "old": null,
+    "new": "Кафедра кореляційної оптики",
+    "evidence": "Official staff page https://corropt.chnu.edu.ua/pro-kafedru/pratsivnyky/"
+  },
+  {
+    "path": "/teachers/0/teachers/Шпатар П.М./department",
+    "old": null,
+    "new": "Кафедра радіотехніки та інформаційної безпеки",
+    "evidence": "Official staff page https://radiotech.chnu.edu.ua/staff/"
+  },
+  {
+    "path": "/teachers/0/teachers/Янушевський/department",
+    "old": null,
+    "new": "Кафедра програмного забезпечення комп’ютерних систем",
+    "evidence": "Official staff page https://pzks.chnu.edu.ua/pro-nas/spivrobitnyky-kafedry/"
+  },
+  {
+    "path": "/teachers/1/department",
+    "old": "Кафедра комп'ютерних систем та мереж",
+    "new": "Кафедра кореляційної оптики",
+    "evidence": "Official staff page https://corropt.chnu.edu.ua/pro-kafedru/pratsivnyky/"
+  }
+]
+
+Notes:
+- A teacher absent from a fetched listing is marked unverified, not automatically incorrect.
+- Role/degree conflicts are reported only when both the database and matched official profile state explicit, different values.
+- Proposed changes are limited to confirmed department data, missing schedule teachers with a directory match, and the listed acronym corrections.
