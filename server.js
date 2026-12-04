@@ -54,8 +54,10 @@ app.post(['/api/assistant', '/api/chat', '/api/chat/stream'], async (req, res) =
   res.setHeader('X-Accel-Buffering', 'no');
 
   const abortController = new AbortController();
-  req.on('close', () => {
-    if (!res.writableEnded) abortController.abort();
+  res.on('close', () => {
+    if (!res.writableEnded && !res.writableFinished) {
+      abortController.abort();
+    }
   });
 
   if (image) {
